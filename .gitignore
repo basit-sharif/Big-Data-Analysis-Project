@@ -1,1 +1,8 @@
 .env
+
+# Milestone 2: the 10-million-record file is too big for GitHub (760 MB); Step 1 recreates it
+MileStone-2/data/ads_10m.csv
+__pycache__/
+spark-warehouse/
+metastore_db/
+derby.log

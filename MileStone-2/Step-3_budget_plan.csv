@@ -1,0 +1,6 @@
+platform,share_%,budget_Rs,expected_revenue_Rs,expected_ROAS,next_1000_earns,run_campaign,campaign_ROAS,also_good,target_age,target_cities,target_device,note
+Instagram,28.0,280000.0,1185540.71,4.23,3320.62,Auto Store,7.98,Car Inspection,35-44,"Faisalabad, Lahore",Mobile,
+Google,24.0,240000.0,1298199.36,5.41,3345.79,Car Inspection,8.83,Sell It For Me,35-44,"Faisalabad, Peshawar",Desktop,
+YouTube,22.0,220000.0,898337.05,4.08,3333.56,New Car Leads,4.84,Car Inspection,35-44,"Lahore, Faisalabad",Desktop,"Promote Milestone 1's top video: ""MG HS Super Hybrid Expert Review | Kya Yeh Worth Buying Hai?"" (post Tuesday, around 20:00 PKT). Cover: state the on-road price with taxes and compare it with rivals at the same price; keep a real host's voice (no AI voice-over), speak in Urdu and keep it focused; test the real fuel average or EV range on the road, not the brochure figure."
+Facebook,21.0,210000.0,969860.02,4.62,3299.57,Auto Store,4.97,Sell It For Me,35-44,"Faisalabad, Lahore",Desktop,
+TikTok,5.0,50000.0,115629.17,2.31,2103.95,Auto Store,3.67,Featured Car Ads,35-44,"Islamabad, Faisalabad",Mobile,"Kept at the 5% minimum: the next Rs 1,000 earns only Rs 2,104 here. Use it to test new creatives."

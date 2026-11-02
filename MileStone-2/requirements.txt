@@ -1,0 +1,8 @@
+# Install once with: python3 -m pip install -r requirements.txt
+# Spark also needs Java 17 or newer (check with: java -version)
+pandas>=2.0
+numpy>=1.26
+matplotlib>=3.8
+scipy>=1.11
+pyspark>=4.0
+ipykernel>=6.0
