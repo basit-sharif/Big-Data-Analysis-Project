@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/* Dark mode follows the toggle (data-theme on <html>), or the system setting when no choice is saved. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- Design tokens: Google Material 3, light ---------- */
+:root {
+  color-scheme: light;
+  --page: #f8fafd;          /* Google page background */
+  --surface: #ffffff;       /* cards */
+  --surface-2: #f0f4f9;     /* tonal surface (chips, hover, inner panels) */
+  --ink: #1f1f1f;           /* on-surface */
+  --ink-2: #444746;         /* on-surface-variant */
+  --muted: #5f6368;         /* Google grey 700 */
+  --line: #e3e3e3;          /* outline-variant */
+  --axis: #c4c7c5;
+  --ring: rgba(60, 64, 67, 0.15);
+  --accent: #0b57d0;        /* Google primary blue */
+  --on-accent: #ffffff;
+  --accent-soft: #d3e3fd;   /* primary container */
+  --on-accent-soft: #041e49;
+  --good: #188038;          /* Google green 700 */
+  --bad: #c5221f;           /* Google red 700 */
+
+  /* chart series: Google Material colours, fixed order, validated (CVD, contrast) */
+  --s1: #1a73e8; /* Facebook / Pandas / positive  (Google Blue 600) */
+  --s2: #e52592; /* Instagram / MapReduce          (Pink 500) */
+  --s3: #1e8e3e; /* Google / Spark                 (Green 600) */
+  --s4: #129eaf; /* TikTok                         (Cyan 700) */
+  --s5: #d93025; /* YouTube                        (Red 600) */
+  --neg: #d93025; /* diverging: negative pole (Google Red) */
+  --mid: #dadce0; /* diverging: neutral (Google Grey 300) */
+  --de: #dadce0;  /* de-emphasised bars */
+
+  /* sequential: Google Blue ramp (heatmap) */
+  --q1: #d2e3fc;
+  --q2: #aecbfa;
+  --q3: #8ab4f8;
+  --q4: #4285f4;
+  --q5: #1a73e8;
+  --q6: #185abc;
+  --q7: #174ea6;
+}
+
+/* ---------- Dark (Google's dark greys; own steps, not a flip) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #131314;
+    --surface: #1e1f20;
+    --surface-2: #282a2c;
+    --ink: #e3e3e3;
+    --ink-2: #c4c7c5;
+    --muted: #8e918f;
+    --line: #3c4043;
+    --axis: #5f6368;
+    --ring: rgba(0, 0, 0, 0.4);
+    --accent: #a8c7fa;
+    --on-accent: #062e6f;
+    --accent-soft: #004a77;
+    --on-accent-soft: #d3e3fd;
+    --good: #81c995;
+    --bad: #f28b82;
+    --s1: #4285f4;
+    --s2: #e52592;
+    --s3: #1e8e3e;
+    --s4: #129eaf;
+    --s5: #ea4335;
+    --neg: #ea4335;
+    --mid: #5f6368;
+    --de: #5f6368;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #131314;
+  --surface: #1e1f20;
+  --surface-2: #282a2c;
+  --ink: #e3e3e3;
+  --ink-2: #c4c7c5;
+  --muted: #8e918f;
+  --line: #3c4043;
+  --axis: #5f6368;
+  --ring: rgba(0, 0, 0, 0.4);
+  --accent: #a8c7fa;
+  --on-accent: #062e6f;
+  --accent-soft: #004a77;
+  --on-accent-soft: #d3e3fd;
+  --good: #81c995;
+  --bad: #f28b82;
+  --s1: #4285f4;
+  --s2: #e52592;
+  --s3: #1e8e3e;
+  --s4: #129eaf;
+  --s5: #ea4335;
+  --neg: #ea4335;
+  --mid: #5f6368;
+  --de: #5f6368;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-on-accent-soft: var(--on-accent-soft);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-google-sans), "Google Sans", Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-google-sans-code), ui-monospace, monospace;
+}
+
+html {
+  background: var(--page);
+}
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Recharts: keep focus rings tidy */
+.recharts-wrapper *:focus {
+  outline: none;
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+}

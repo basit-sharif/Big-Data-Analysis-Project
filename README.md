@@ -20,12 +20,31 @@ Folder: [`MileStone-1/`](MileStone-1/) · 4 notebooks · report: `Milestone-1_Re
 A budget recommendation engine that answers **where PakWheels should spend the next Rs 1 million** across Facebook, Instagram, Google, TikTok and YouTube.
 
 - Simulates 22 months of ad data (date, campaign, platform, impressions, clicks, spend, conversions, revenue, age, gender, city, device) at 10k, 100k, 1M and 10M records.
-- Times the same job in **Pandas, MapReduce and Spark**. At 10M records Spark is about 5.6× faster than Pandas.
-- Calculates CTR, CPC, CPA, conversion rate and ROAS by platform, campaign and audience.
-- Fits a diminishing-returns curve for each platform and splits the budget: **Instagram 28%, Google 24%, YouTube 22%, Facebook 21%, TikTok 5%**. That is about 7% more expected revenue than the current split.
-- Links back to Milestone 1: the YouTube budget promotes Milestone 1's top recommended video.
+- Times the same job in **Pandas, MapReduce and Spark**. At 10M records Spark is about 5.9× faster than Pandas.
+- Calculates CTR, CPC, CPA, conversion rate and ROAS by platform, campaign, audience and weekday.
+- Fits a diminishing-returns curve for each platform and splits the budget: **Instagram 28%, Google 24%, YouTube 23%, Facebook 20%, TikTok 5%**. That is about 7% more expected revenue than the current split.
+
+## How the milestones are linked
+
+Milestone 2 reads Milestone 1's files and uses its **real results** in three places:
+
+1. **Best posting day → simulation.** Milestone 1's day-of-week scores (Tuesday best) set how well YouTube ads convert on each weekday. Spark then finds Tuesday again in the 10M records.
+2. **Viewer demand → budget.** YouTube's share of the Rs 1M is split across Milestone 1's five recommended videos, in proportion to how often viewers asked for them in the comments.
+3. **Top video and viewer complaints → ad content.** What the YouTube ads promote and what they say come from Milestone 1.
 
 Folder: [`MileStone-2/`](MileStone-2/) · 3 notebooks · report: `Milestone-2_Report.docx`
+
+## Milestone 3: Sentify
+
+A **Next.js website with Google sign-in**. The flow:
+
+1. **Paste any YouTube video link.** A **Python service** fetches its comments and runs them through **Milestone 1**: cleaning, language tagging, XLM-RoBERTa sentiment, topics and viewer requests.
+2. **The video is scored** against its channel's typical video.
+3. **The Milestone 2 budget engine** plans how much to spend promoting the video, on which campaign, for whom and on which day.
+
+Every analysis and comment is saved per user in **TiDB Cloud**, alongside the 10M ad records from Milestone 2.
+
+Folder: [`MileStone-3/`](MileStone-3/) · run the service (`MileStone-3/service`) and the website (`MileStone-3/website`); see its README.
 
 ## How to run
 

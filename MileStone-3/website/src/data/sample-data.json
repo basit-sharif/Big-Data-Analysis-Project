@@ -1,0 +1,4187 @@
+{
+ "note": "SAMPLE DATA exported from the Milestone 1 and 2 notebooks. Used only when no TiDB database is connected (see src/lib/data.ts).",
+ "milestone1": {
+  "videos_collected": 1000,
+  "review_videos": 114,
+  "comments_collected": 8460,
+  "comments_clean": 7915,
+  "channel": "PakWheels",
+  "subscribers": 2860000,
+  "sentiment": {
+   "positive": 29.5,
+   "neutral": 33.5,
+   "negative": 37.1
+  },
+  "avg_likes": {
+   "positive": 2.99,
+   "neutral": 1.43,
+   "negative": 1.59
+  },
+  "by_language": [
+   {
+    "language": "English",
+    "comments": 4698,
+    "positive": 32.4,
+    "neutral": 37.1,
+    "negative": 30.5
+   },
+   {
+    "language": "Roman Urdu",
+    "comments": 2956,
+    "positive": 25.5,
+    "neutral": 27.6,
+    "negative": 46.9
+   },
+   {
+    "language": "Urdu",
+    "comments": 261,
+    "positive": 22.2,
+    "neutral": 33.7,
+    "negative": 44.1
+   }
+  ],
+  "typical_video": {
+   "views": 92208.0,
+   "engagement_rate": 1.59,
+   "comment_mood": -6.59
+  },
+  "by_format": [
+   {
+    "format": "Owner review",
+    "videos": 41,
+    "median_views": 95338,
+    "engagement_rate": 1.54,
+    "comment_mood": 0.9,
+    "score": 1.03
+   },
+   {
+    "format": "Short / teaser",
+    "videos": 13,
+    "median_views": 30136,
+    "engagement_rate": 2.48,
+    "comment_mood": 4.4,
+    "score": 1.0
+   },
+   {
+    "format": "First look",
+    "videos": 33,
+    "median_views": 134708,
+    "engagement_rate": 0.93,
+    "comment_mood": -17.1,
+    "score": 0.98
+   },
+   {
+    "format": "Expert review",
+    "videos": 3,
+    "median_views": 107377,
+    "engagement_rate": 0.84,
+    "comment_mood": 2.6,
+    "score": 0.93
+   },
+   {
+    "format": "Test drive",
+    "videos": 17,
+    "median_views": 47683,
+    "engagement_rate": 2.13,
+    "comment_mood": -14.3,
+    "score": 0.92
+   }
+  ],
+  "by_style": [
+   {
+    "feature": "Title asks a question",
+    "views_with": 100840,
+    "views_without": 84334,
+    "score_with": 1.0,
+    "score_without": 0.86,
+    "videos_with": 35
+   },
+   {
+    "feature": "Title in Roman Urdu",
+    "views_with": 133319,
+    "views_without": 91506,
+    "score_with": 1.13,
+    "score_without": 0.9,
+    "videos_with": 33
+   },
+   {
+    "feature": "Celebrity owner",
+    "views_with": 176816,
+    "views_without": 94389,
+    "score_with": 1.3,
+    "score_without": 0.94,
+    "videos_with": 4
+   }
+  ],
+  "by_day": [
+   {
+    "day": "Tuesday",
+    "videos": 7,
+    "median_views": 143105,
+    "score": 1.15
+   },
+   {
+    "day": "Wednesday",
+    "videos": 14,
+    "median_views": 100217,
+    "score": 1.02
+   },
+   {
+    "day": "Friday",
+    "videos": 11,
+    "median_views": 129853,
+    "score": 0.99
+   },
+   {
+    "day": "Saturday",
+    "videos": 19,
+    "median_views": 92817,
+    "score": 0.89
+   },
+   {
+    "day": "Monday",
+    "videos": 15,
+    "median_views": 63115,
+    "score": 0.88
+   },
+   {
+    "day": "Sunday",
+    "videos": 15,
+    "median_views": 55608,
+    "score": 0.87
+   },
+   {
+    "day": "Thursday",
+    "videos": 13,
+    "median_views": 96915,
+    "score": 0.87
+   }
+  ],
+  "topics": [
+   {
+    "topic": "Price & value",
+    "comments": 1074,
+    "share": 13.6,
+    "negative": 39.4,
+    "positive": 19.6,
+    "mood": -19.8
+   },
+   {
+    "topic": "Presenter & video",
+    "comments": 776,
+    "share": 9.8,
+    "negative": 51.8,
+    "positive": 26.7,
+    "mood": -25.1
+   },
+   {
+    "topic": "Looks & design",
+    "comments": 629,
+    "share": 7.9,
+    "negative": 38.5,
+    "positive": 41.7,
+    "mood": 3.2
+   },
+   {
+    "topic": "Fuel average & range",
+    "comments": 542,
+    "share": 6.8,
+    "negative": 38.9,
+    "positive": 19.0,
+    "mood": -19.9
+   },
+   {
+    "topic": "Features & interior",
+    "comments": 361,
+    "share": 4.6,
+    "negative": 44.9,
+    "positive": 26.9,
+    "mood": -18.0
+   },
+   {
+    "topic": "After-sales, parts & resale",
+    "comments": 238,
+    "share": 3.0,
+    "negative": 50.0,
+    "positive": 21.4,
+    "mood": -28.6
+   },
+   {
+    "topic": "Trust (paid or biased)",
+    "comments": 150,
+    "share": 1.9,
+    "negative": 60.0,
+    "positive": 16.7,
+    "mood": -43.3
+   }
+  ],
+  "demand": [
+   {
+    "car": "MG HS Super Hybrid",
+    "requests": 8,
+    "likes": 13,
+    "demand": 9.3,
+    "on_channel": "none"
+   },
+   {
+    "car": "Chery Tiggo 9",
+    "requests": 4,
+    "likes": 44,
+    "demand": 8.4,
+    "on_channel": "Owner review"
+   },
+   {
+    "car": "Jaecoo J5",
+    "requests": 5,
+    "likes": 29,
+    "demand": 7.9,
+    "on_channel": "Owner review, Test drive"
+   },
+   {
+    "car": "BYD Atto 2",
+    "requests": 4,
+    "likes": 12,
+    "demand": 5.2,
+    "on_channel": "Owner review"
+   },
+   {
+    "car": "Jaecoo J7",
+    "requests": 3,
+    "likes": 6,
+    "demand": 3.6,
+    "on_channel": "Owner review"
+   },
+   {
+    "car": "MG ZS Hybrid+",
+    "requests": 3,
+    "likes": 2,
+    "demand": 3.2,
+    "on_channel": "First look, Test drive"
+   },
+   {
+    "car": "Haval H6",
+    "requests": 3,
+    "likes": 0,
+    "demand": 3.0,
+    "on_channel": "First look"
+   },
+   {
+    "car": "Suzuki Swift",
+    "requests": 2,
+    "likes": 4,
+    "demand": 2.4,
+    "on_channel": "none"
+   },
+   {
+    "car": "Tank 500",
+    "requests": 2,
+    "likes": 3,
+    "demand": 2.3,
+    "on_channel": "Owner review"
+   },
+   {
+    "car": "Deepal S05",
+    "requests": 2,
+    "likes": 2,
+    "demand": 2.2,
+    "on_channel": "Owner review"
+   }
+  ],
+  "recommendations": [
+   {
+    "rank": 1,
+    "video_idea": "MG HS Super Hybrid | Expert review",
+    "suggested_title": "MG HS Super Hybrid Expert Review | Kya Yeh Worth Buying Hai?",
+    "why": "8 viewer requests (13 likes); on channel already: none",
+    "example_request": "17:23 MAKE expert review of that MG HS Super hybrid",
+    "post_on": "Tuesday, around 20:00 PKT",
+    "cover": "state the on-road price with taxes and compare it with rivals at the same price; keep a real host's voice (no AI voice-over), speak in Urdu and keep it focused; test the real fuel average or EV range on the road, not the brochure figure"
+   },
+   {
+    "rank": 2,
+    "video_idea": "Chery Tiggo 9 | Expert review",
+    "suggested_title": "Chery Tiggo 9 Expert Review | Kya Yeh Worth Buying Hai?",
+    "why": "4 viewer requests (44 likes); on channel already: Owner review",
+    "example_request": "We want Chery Tiggo 9 PHEV Expert review by Suneel Munj very soon \u2764",
+    "post_on": "Tuesday, around 20:00 PKT",
+    "cover": "state the on-road price with taxes and compare it with rivals at the same price; keep a real host's voice (no AI voice-over), speak in Urdu and keep it focused; test the real fuel average or EV range on the road, not the brochure figure"
+   },
+   {
+    "rank": 3,
+    "video_idea": "Jaecoo J5 | Expert review",
+    "suggested_title": "Jaecoo J5 Expert Review | Kya Yeh Worth Buying Hai?",
+    "why": "5 viewer requests (29 likes); on channel already: Owner review, Test drive",
+    "example_request": "Do expert review of jaecoo j5 please, it will clear lots of doubts about overall the brand",
+    "post_on": "Tuesday, around 20:00 PKT",
+    "cover": "state the on-road price with taxes and compare it with rivals at the same price; keep a real host's voice (no AI voice-over), speak in Urdu and keep it focused; test the real fuel average or EV range on the road, not the brochure figure"
+   },
+   {
+    "rank": 4,
+    "video_idea": "BYD Atto 2 | Expert review",
+    "suggested_title": "BYD Atto 2 Expert Review | Kya Yeh Worth Buying Hai?",
+    "why": "4 viewer requests (12 likes); on channel already: Owner review",
+    "example_request": "make expert review for byd atto 2",
+    "post_on": "Tuesday, around 20:00 PKT",
+    "cover": "state the on-road price with taxes and compare it with rivals at the same price; keep a real host's voice (no AI voice-over), speak in Urdu and keep it focused; test the real fuel average or EV range on the road, not the brochure figure"
+   },
+   {
+    "rank": 5,
+    "video_idea": "Jaecoo J7 | Comparison",
+    "suggested_title": "Jaecoo J7 Comparison | Kya Yeh Worth Buying Hai?",
+    "why": "3 viewer requests (6 likes); on channel already: Owner review",
+    "example_request": "Please compare it with jaecoo j7 phev Which one is best ? Opinion needed in the comment section please",
+    "post_on": "Tuesday, around 20:00 PKT",
+    "cover": "state the on-road price with taxes and compare it with rivals at the same price; keep a real host's voice (no AI voice-over), speak in Urdu and keep it focused; test the real fuel average or EV range on the road, not the brochure figure"
+   }
+  ],
+  "best_day": "Tuesday",
+  "best_hour": 20
+ },
+ "milestone2": {
+  "period": {
+   "start": "2025-01-01",
+   "end": "2026-10-31",
+   "weeks": 95,
+   "months": 22
+  },
+  "overall": {
+   "all": "All",
+   "impressions": 146683208,
+   "clicks": 1525249,
+   "spend": 21764865.23,
+   "conversions": 35371,
+   "revenue": 91024677.6,
+   "ctr": 1.04,
+   "cpc": 14.27,
+   "cpa": 615.33,
+   "cvr": 2.32,
+   "roas": 4.18
+  },
+  "platforms": [
+   {
+    "platform": "Facebook",
+    "impressions": 41582203,
+    "clicks": 485257,
+    "spend": 6771638.08,
+    "conversions": 10707,
+    "revenue": 28072636.67,
+    "ctr": 1.17,
+    "cpc": 13.95,
+    "cpa": 632.45,
+    "cvr": 2.21,
+    "roas": 4.15,
+    "share": 31.1
+   },
+   {
+    "platform": "Google",
+    "impressions": 4078214,
+    "clicks": 172636,
+    "spend": 3126859.62,
+    "conversions": 6368,
+    "revenue": 20922471.29,
+    "ctr": 4.23,
+    "cpc": 18.11,
+    "cpa": 491.03,
+    "cvr": 3.69,
+    "roas": 6.69,
+    "share": 14.4
+   },
+   {
+    "platform": "Instagram",
+    "impressions": 16852535,
+    "clicks": 185684,
+    "spend": 3390544.95,
+    "conversions": 6194,
+    "revenue": 16306129.44,
+    "ctr": 1.1,
+    "cpc": 18.26,
+    "cpa": 547.39,
+    "cvr": 3.34,
+    "roas": 4.81,
+    "share": 15.6
+   },
+   {
+    "platform": "TikTok",
+    "impressions": 52400673,
+    "clicks": 489471,
+    "spend": 4518669.29,
+    "conversions": 3748,
+    "revenue": 9239221.15,
+    "ctr": 0.93,
+    "cpc": 9.23,
+    "cpa": 1205.62,
+    "cvr": 0.77,
+    "roas": 2.04,
+    "share": 20.8
+   },
+   {
+    "platform": "YouTube",
+    "impressions": 31769583,
+    "clicks": 192201,
+    "spend": 3957153.29,
+    "conversions": 8354,
+    "revenue": 16484219.05,
+    "ctr": 0.6,
+    "cpc": 20.59,
+    "cpa": 473.68,
+    "cvr": 4.35,
+    "roas": 4.17,
+    "share": 18.2
+   }
+  ],
+  "campaigns": [
+   {
+    "campaign": "Auto Store",
+    "impressions": 37328473,
+    "clicks": 381921,
+    "spend": 5118663.8,
+    "conversions": 8565,
+    "revenue": 27440901.13,
+    "ctr": 1.02,
+    "cpc": 13.4,
+    "cpa": 597.63,
+    "cvr": 2.24,
+    "roas": 5.36
+   },
+   {
+    "campaign": "Car Inspection",
+    "impressions": 22311502,
+    "clicks": 248785,
+    "spend": 3806260.92,
+    "conversions": 4115,
+    "revenue": 18486115.13,
+    "ctr": 1.12,
+    "cpc": 15.3,
+    "cpa": 924.97,
+    "cvr": 1.65,
+    "roas": 4.86
+   },
+   {
+    "campaign": "Featured Car Ads",
+    "impressions": 30079639,
+    "clicks": 317190,
+    "spend": 4435602.52,
+    "conversions": 8427,
+    "revenue": 15165474.85,
+    "ctr": 1.05,
+    "cpc": 13.98,
+    "cpa": 526.36,
+    "cvr": 2.66,
+    "roas": 3.42
+   },
+   {
+    "campaign": "New Car Leads",
+    "impressions": 34826004,
+    "clicks": 329133,
+    "spend": 4714453.68,
+    "conversions": 12392,
+    "revenue": 14740141.46,
+    "ctr": 0.95,
+    "cpc": 14.32,
+    "cpa": 380.44,
+    "cvr": 3.77,
+    "roas": 3.13
+   },
+   {
+    "campaign": "Sell It For Me",
+    "impressions": 22137590,
+    "clicks": 248220,
+    "spend": 3689884.31,
+    "conversions": 1872,
+    "revenue": 15192045.03,
+    "ctr": 1.12,
+    "cpc": 14.87,
+    "cpa": 1971.09,
+    "cvr": 0.75,
+    "roas": 4.12
+   }
+  ],
+  "campaign_platform": [
+   {
+    "campaign": "Auto Store",
+    "platform": "Facebook",
+    "roas": 4.82,
+    "spend": 1214997.11
+   },
+   {
+    "campaign": "Auto Store",
+    "platform": "Google",
+    "roas": 6.46,
+    "spend": 502687.21
+   },
+   {
+    "campaign": "Auto Store",
+    "platform": "Instagram",
+    "roas": 8.05,
+    "spend": 1222624.01
+   },
+   {
+    "campaign": "Auto Store",
+    "platform": "TikTok",
+    "roas": 3.74,
+    "spend": 1582063.78
+   },
+   {
+    "campaign": "Auto Store",
+    "platform": "YouTube",
+    "roas": 4.34,
+    "spend": 596291.69
+   },
+   {
+    "campaign": "Car Inspection",
+    "platform": "Facebook",
+    "roas": 3.67,
+    "spend": 1222101.55
+   },
+   {
+    "campaign": "Car Inspection",
+    "platform": "Google",
+    "roas": 9.02,
+    "spend": 938848.39
+   },
+   {
+    "campaign": "Car Inspection",
+    "platform": "Instagram",
+    "roas": 3.59,
+    "spend": 405489.73
+   },
+   {
+    "campaign": "Car Inspection",
+    "platform": "TikTok",
+    "roas": 1.1,
+    "spend": 451696.45
+   },
+   {
+    "campaign": "Car Inspection",
+    "platform": "YouTube",
+    "roas": 4.55,
+    "spend": 788124.8
+   },
+   {
+    "campaign": "Featured Car Ads",
+    "platform": "Facebook",
+    "roas": 4.53,
+    "spend": 1761840.4
+   },
+   {
+    "campaign": "Featured Car Ads",
+    "platform": "Google",
+    "roas": 4.31,
+    "spend": 499601.77
+   },
+   {
+    "campaign": "Featured Car Ads",
+    "platform": "Instagram",
+    "roas": 3.19,
+    "spend": 677513.4
+   },
+   {
+    "campaign": "Featured Car Ads",
+    "platform": "TikTok",
+    "roas": 1.4,
+    "spend": 902303.2
+   },
+   {
+    "campaign": "Featured Car Ads",
+    "platform": "YouTube",
+    "roas": 2.71,
+    "spend": 594343.75
+   },
+   {
+    "campaign": "New Car Leads",
+    "platform": "Facebook",
+    "roas": 2.88,
+    "spend": 1083568.18
+   },
+   {
+    "campaign": "New Car Leads",
+    "platform": "Google",
+    "roas": 4.45,
+    "spend": 435473.99
+   },
+   {
+    "campaign": "New Car Leads",
+    "platform": "Instagram",
+    "roas": 2.64,
+    "spend": 677676.45
+   },
+   {
+    "campaign": "New Car Leads",
+    "platform": "TikTok",
+    "roas": 1.08,
+    "spend": 1132164.87
+   },
+   {
+    "campaign": "New Car Leads",
+    "platform": "YouTube",
+    "roas": 4.81,
+    "spend": 1385570.19
+   },
+   {
+    "campaign": "Sell It For Me",
+    "platform": "Facebook",
+    "roas": 4.46,
+    "spend": 1489130.84
+   },
+   {
+    "campaign": "Sell It For Me",
+    "platform": "Google",
+    "roas": 6.82,
+    "spend": 750248.26
+   },
+   {
+    "campaign": "Sell It For Me",
+    "platform": "Instagram",
+    "roas": 2.61,
+    "spend": 407241.36
+   },
+   {
+    "campaign": "Sell It For Me",
+    "platform": "TikTok",
+    "roas": 0.77,
+    "spend": 450440.99
+   },
+   {
+    "campaign": "Sell It For Me",
+    "platform": "YouTube",
+    "roas": 3.43,
+    "spend": 592822.86
+   }
+  ],
+  "audience": {
+   "age": [
+    {
+     "age": "18-24",
+     "impressions": 51857900,
+     "clicks": 540197,
+     "spend": 6668046.6,
+     "conversions": 6408,
+     "revenue": 16091067.2,
+     "ctr": 1.04,
+     "cpc": 12.34,
+     "cpa": 1040.58,
+     "cvr": 1.19,
+     "roas": 2.41
+    },
+    {
+     "age": "25-34",
+     "impressions": 48626856,
+     "clicks": 518660,
+     "spend": 7278725.17,
+     "conversions": 14331,
+     "revenue": 36619082.4,
+     "ctr": 1.07,
+     "cpc": 14.03,
+     "cpa": 507.9,
+     "cvr": 2.76,
+     "roas": 5.03
+    },
+    {
+     "age": "35-44",
+     "impressions": 25998744,
+     "clicks": 266623,
+     "spend": 4302196.78,
+     "conversions": 9369,
+     "revenue": 24603718.93,
+     "ctr": 1.03,
+     "cpc": 16.14,
+     "cpa": 459.19,
+     "cvr": 3.51,
+     "roas": 5.72
+    },
+    {
+     "age": "45-54",
+     "impressions": 12458851,
+     "clicks": 125425,
+     "spend": 2161327.61,
+     "conversions": 3566,
+     "revenue": 9149035.3,
+     "ctr": 1.01,
+     "cpc": 17.23,
+     "cpa": 606.09,
+     "cvr": 2.84,
+     "roas": 4.23
+    },
+    {
+     "age": "55+",
+     "impressions": 7740857,
+     "clicks": 74344,
+     "spend": 1354569.07,
+     "conversions": 1697,
+     "revenue": 4561773.77,
+     "ctr": 0.96,
+     "cpc": 18.22,
+     "cpa": 798.21,
+     "cvr": 2.28,
+     "roas": 3.37
+    }
+   ],
+   "gender": [
+    {
+     "gender": "Female",
+     "impressions": 44707270,
+     "clicks": 469965,
+     "spend": 6604492.65,
+     "conversions": 9816,
+     "revenue": 25649085.21,
+     "ctr": 1.05,
+     "cpc": 14.05,
+     "cpa": 672.83,
+     "cvr": 2.09,
+     "roas": 3.88
+    },
+    {
+     "gender": "Male",
+     "impressions": 101975938,
+     "clicks": 1055284,
+     "spend": 15160372.58,
+     "conversions": 25555,
+     "revenue": 65375592.39,
+     "ctr": 1.03,
+     "cpc": 14.37,
+     "cpa": 593.24,
+     "cvr": 2.42,
+     "roas": 4.31
+    }
+   ],
+   "city": [
+    {
+     "city": "Faisalabad",
+     "impressions": 16719930,
+     "clicks": 173855,
+     "spend": 2174863.93,
+     "conversions": 3810,
+     "revenue": 9816911.46,
+     "ctr": 1.04,
+     "cpc": 12.51,
+     "cpa": 570.83,
+     "cvr": 2.19,
+     "roas": 4.51
+    },
+    {
+     "city": "Islamabad",
+     "impressions": 10241706,
+     "clicks": 106277,
+     "spend": 1957293.97,
+     "conversions": 3346,
+     "revenue": 8651450.47,
+     "ctr": 1.04,
+     "cpc": 18.42,
+     "cpa": 584.97,
+     "cvr": 3.15,
+     "roas": 4.42
+    },
+    {
+     "city": "Karachi",
+     "impressions": 31025492,
+     "clicks": 322993,
+     "spend": 5224954.02,
+     "conversions": 8352,
+     "revenue": 21289063.66,
+     "ctr": 1.04,
+     "cpc": 16.18,
+     "cpa": 625.59,
+     "cvr": 2.59,
+     "roas": 4.07
+    },
+    {
+     "city": "Lahore",
+     "impressions": 28393369,
+     "clicks": 295089,
+     "spend": 4785616.16,
+     "conversions": 7956,
+     "revenue": 20847157.04,
+     "ctr": 1.04,
+     "cpc": 16.22,
+     "cpa": 601.51,
+     "cvr": 2.7,
+     "roas": 4.36
+    },
+    {
+     "city": "Multan",
+     "impressions": 14194172,
+     "clicks": 147238,
+     "spend": 1738805.07,
+     "conversions": 2879,
+     "revenue": 7167439.24,
+     "ctr": 1.04,
+     "cpc": 11.81,
+     "cpa": 603.96,
+     "cvr": 1.96,
+     "roas": 4.12
+    },
+    {
+     "city": "Peshawar",
+     "impressions": 19597697,
+     "clicks": 204268,
+     "spend": 2400738.05,
+     "conversions": 3890,
+     "revenue": 10062327.12,
+     "ctr": 1.04,
+     "cpc": 11.75,
+     "cpa": 617.16,
+     "cvr": 1.9,
+     "roas": 4.19
+    },
+    {
+     "city": "Quetta",
+     "impressions": 15139669,
+     "clicks": 157260,
+     "spend": 1741430.23,
+     "conversions": 2354,
+     "revenue": 6018899.98,
+     "ctr": 1.04,
+     "cpc": 11.07,
+     "cpa": 739.77,
+     "cvr": 1.5,
+     "roas": 3.46
+    },
+    {
+     "city": "Rawalpindi",
+     "impressions": 11371173,
+     "clicks": 118269,
+     "spend": 1741163.8,
+     "conversions": 2784,
+     "revenue": 7171428.63,
+     "ctr": 1.04,
+     "cpc": 14.72,
+     "cpa": 625.42,
+     "cvr": 2.35,
+     "roas": 4.12
+    }
+   ],
+   "device": [
+    {
+     "device": "Desktop",
+     "impressions": 9684545,
+     "clicks": 109979,
+     "spend": 2099523.59,
+     "conversions": 5040,
+     "revenue": 13883706.45,
+     "ctr": 1.14,
+     "cpc": 19.09,
+     "cpa": 416.57,
+     "cvr": 4.58,
+     "roas": 6.61
+    },
+    {
+     "device": "Mobile",
+     "impressions": 131663079,
+     "clicks": 1368812,
+     "spend": 18862630.47,
+     "conversions": 29002,
+     "revenue": 73957993.44,
+     "ctr": 1.04,
+     "cpc": 13.78,
+     "cpa": 650.39,
+     "cvr": 2.12,
+     "roas": 3.92
+    },
+    {
+     "device": "Tablet",
+     "impressions": 5335584,
+     "clicks": 46458,
+     "spend": 802711.17,
+     "conversions": 1329,
+     "revenue": 3182977.71,
+     "ctr": 0.87,
+     "cpc": 17.28,
+     "cpa": 604.0,
+     "cvr": 2.86,
+     "roas": 3.97
+    }
+   ]
+  },
+  "monthly": [
+   {
+    "month": "2025-01",
+    "spend": 813316.65,
+    "revenue": 3575987.76,
+    "roas": 4.4
+   },
+   {
+    "month": "2025-02",
+    "spend": 873946.58,
+    "revenue": 3641461.39,
+    "roas": 4.17
+   },
+   {
+    "month": "2025-03",
+    "spend": 850480.17,
+    "revenue": 3891152.54,
+    "roas": 4.58
+   },
+   {
+    "month": "2025-04",
+    "spend": 793435.55,
+    "revenue": 3272756.1,
+    "roas": 4.12
+   },
+   {
+    "month": "2025-05",
+    "spend": 782129.75,
+    "revenue": 3502896.9,
+    "roas": 4.48
+   },
+   {
+    "month": "2025-06",
+    "spend": 864224.79,
+    "revenue": 3542958.64,
+    "roas": 4.1
+   },
+   {
+    "month": "2025-07",
+    "spend": 956099.56,
+    "revenue": 3929594.08,
+    "roas": 4.11
+   },
+   {
+    "month": "2025-08",
+    "spend": 891924.82,
+    "revenue": 3899086.5,
+    "roas": 4.37
+   },
+   {
+    "month": "2025-09",
+    "spend": 1162423.44,
+    "revenue": 4761671.06,
+    "roas": 4.1
+   },
+   {
+    "month": "2025-10",
+    "spend": 889580.51,
+    "revenue": 3815279.42,
+    "roas": 4.29
+   },
+   {
+    "month": "2025-11",
+    "spend": 937439.88,
+    "revenue": 3966561.2,
+    "roas": 4.23
+   },
+   {
+    "month": "2025-12",
+    "spend": 1031199.12,
+    "revenue": 4102686.73,
+    "roas": 3.98
+   },
+   {
+    "month": "2026-01",
+    "spend": 1108863.25,
+    "revenue": 4502913.56,
+    "roas": 4.06
+   },
+   {
+    "month": "2026-02",
+    "spend": 857568.89,
+    "revenue": 3693542.16,
+    "roas": 4.31
+   },
+   {
+    "month": "2026-03",
+    "spend": 1290522.05,
+    "revenue": 5283140.16,
+    "roas": 4.09
+   },
+   {
+    "month": "2026-04",
+    "spend": 992205.27,
+    "revenue": 4372257.33,
+    "roas": 4.41
+   },
+   {
+    "month": "2026-05",
+    "spend": 1079869.07,
+    "revenue": 4687702.95,
+    "roas": 4.34
+   },
+   {
+    "month": "2026-06",
+    "spend": 1194570.6,
+    "revenue": 4783167.8,
+    "roas": 4.0
+   },
+   {
+    "month": "2026-07",
+    "spend": 941267.97,
+    "revenue": 4239775.72,
+    "roas": 4.5
+   },
+   {
+    "month": "2026-08",
+    "spend": 1033611.82,
+    "revenue": 4368831.75,
+    "roas": 4.23
+   },
+   {
+    "month": "2026-09",
+    "spend": 1144082.74,
+    "revenue": 4293403.18,
+    "roas": 3.75
+   },
+   {
+    "month": "2026-10",
+    "spend": 1276102.75,
+    "revenue": 4897850.67,
+    "roas": 3.84
+   }
+  ],
+  "weekday_cvr": [
+   {
+    "platform": "Facebook",
+    "weekday": "Friday",
+    "cvr": 2.2
+   },
+   {
+    "platform": "Facebook",
+    "weekday": "Monday",
+    "cvr": 2.15
+   },
+   {
+    "platform": "Facebook",
+    "weekday": "Saturday",
+    "cvr": 2.27
+   },
+   {
+    "platform": "Facebook",
+    "weekday": "Sunday",
+    "cvr": 2.21
+   },
+   {
+    "platform": "Facebook",
+    "weekday": "Thursday",
+    "cvr": 2.3
+   },
+   {
+    "platform": "Facebook",
+    "weekday": "Tuesday",
+    "cvr": 2.12
+   },
+   {
+    "platform": "Facebook",
+    "weekday": "Wednesday",
+    "cvr": 2.19
+   },
+   {
+    "platform": "Google",
+    "weekday": "Friday",
+    "cvr": 3.76
+   },
+   {
+    "platform": "Google",
+    "weekday": "Monday",
+    "cvr": 3.75
+   },
+   {
+    "platform": "Google",
+    "weekday": "Saturday",
+    "cvr": 3.53
+   },
+   {
+    "platform": "Google",
+    "weekday": "Sunday",
+    "cvr": 3.74
+   },
+   {
+    "platform": "Google",
+    "weekday": "Thursday",
+    "cvr": 3.75
+   },
+   {
+    "platform": "Google",
+    "weekday": "Tuesday",
+    "cvr": 3.71
+   },
+   {
+    "platform": "Google",
+    "weekday": "Wednesday",
+    "cvr": 3.59
+   },
+   {
+    "platform": "Instagram",
+    "weekday": "Friday",
+    "cvr": 3.38
+   },
+   {
+    "platform": "Instagram",
+    "weekday": "Monday",
+    "cvr": 3.24
+   },
+   {
+    "platform": "Instagram",
+    "weekday": "Saturday",
+    "cvr": 3.26
+   },
+   {
+    "platform": "Instagram",
+    "weekday": "Sunday",
+    "cvr": 3.43
+   },
+   {
+    "platform": "Instagram",
+    "weekday": "Thursday",
+    "cvr": 3.37
+   },
+   {
+    "platform": "Instagram",
+    "weekday": "Tuesday",
+    "cvr": 3.27
+   },
+   {
+    "platform": "Instagram",
+    "weekday": "Wednesday",
+    "cvr": 3.39
+   },
+   {
+    "platform": "TikTok",
+    "weekday": "Friday",
+    "cvr": 0.78
+   },
+   {
+    "platform": "TikTok",
+    "weekday": "Monday",
+    "cvr": 0.75
+   },
+   {
+    "platform": "TikTok",
+    "weekday": "Saturday",
+    "cvr": 0.78
+   },
+   {
+    "platform": "TikTok",
+    "weekday": "Sunday",
+    "cvr": 0.78
+   },
+   {
+    "platform": "TikTok",
+    "weekday": "Thursday",
+    "cvr": 0.71
+   },
+   {
+    "platform": "TikTok",
+    "weekday": "Tuesday",
+    "cvr": 0.75
+   },
+   {
+    "platform": "TikTok",
+    "weekday": "Wednesday",
+    "cvr": 0.81
+   },
+   {
+    "platform": "YouTube",
+    "weekday": "Friday",
+    "cvr": 4.58
+   },
+   {
+    "platform": "YouTube",
+    "weekday": "Monday",
+    "cvr": 4.05
+   },
+   {
+    "platform": "YouTube",
+    "weekday": "Saturday",
+    "cvr": 4.06
+   },
+   {
+    "platform": "YouTube",
+    "weekday": "Sunday",
+    "cvr": 4.02
+   },
+   {
+    "platform": "YouTube",
+    "weekday": "Thursday",
+    "cvr": 3.88
+   },
+   {
+    "platform": "YouTube",
+    "weekday": "Tuesday",
+    "cvr": 5.05
+   },
+   {
+    "platform": "YouTube",
+    "weekday": "Wednesday",
+    "cvr": 4.77
+   }
+  ],
+  "weekly": [
+   {
+    "platform": "Facebook",
+    "week": 0,
+    "spend": 64295.0,
+    "revenue": 309493.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 1,
+    "spend": 28897.0,
+    "revenue": 177016.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 2,
+    "spend": 86335.0,
+    "revenue": 312320.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 3,
+    "spend": 36327.0,
+    "revenue": 188924.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 4,
+    "spend": 51082.0,
+    "revenue": 279705.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 5,
+    "spend": 47157.0,
+    "revenue": 206484.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 6,
+    "spend": 164678.0,
+    "revenue": 487565.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 7,
+    "spend": 99613.0,
+    "revenue": 358720.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 8,
+    "spend": 82437.0,
+    "revenue": 323397.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 9,
+    "spend": 63647.0,
+    "revenue": 341496.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 10,
+    "spend": 66166.0,
+    "revenue": 337662.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 11,
+    "spend": 41752.0,
+    "revenue": 237932.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 12,
+    "spend": 24861.0,
+    "revenue": 157438.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 13,
+    "spend": 86053.0,
+    "revenue": 359295.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 14,
+    "spend": 30692.0,
+    "revenue": 142504.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 15,
+    "spend": 82317.0,
+    "revenue": 322158.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 16,
+    "spend": 73498.0,
+    "revenue": 282493.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 17,
+    "spend": 74878.0,
+    "revenue": 294799.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 18,
+    "spend": 82151.0,
+    "revenue": 322772.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 19,
+    "spend": 28668.0,
+    "revenue": 152006.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 20,
+    "spend": 49093.0,
+    "revenue": 267232.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 21,
+    "spend": 53706.0,
+    "revenue": 247564.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 22,
+    "spend": 74211.0,
+    "revenue": 285880.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 23,
+    "spend": 45988.0,
+    "revenue": 273724.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 24,
+    "spend": 36045.0,
+    "revenue": 188713.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 25,
+    "spend": 72124.0,
+    "revenue": 243918.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 26,
+    "spend": 49821.0,
+    "revenue": 237392.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 27,
+    "spend": 36558.0,
+    "revenue": 220143.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 28,
+    "spend": 74986.0,
+    "revenue": 317771.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 29,
+    "spend": 49689.0,
+    "revenue": 226044.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 30,
+    "spend": 56683.0,
+    "revenue": 233268.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 31,
+    "spend": 149023.0,
+    "revenue": 536618.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 32,
+    "spend": 38126.0,
+    "revenue": 210656.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 33,
+    "spend": 39461.0,
+    "revenue": 240140.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 34,
+    "spend": 44821.0,
+    "revenue": 177938.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 35,
+    "spend": 68010.0,
+    "revenue": 302856.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 36,
+    "spend": 120259.0,
+    "revenue": 471422.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 37,
+    "spend": 135341.0,
+    "revenue": 478552.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 38,
+    "spend": 149160.0,
+    "revenue": 512479.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 39,
+    "spend": 40410.0,
+    "revenue": 183388.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 40,
+    "spend": 75073.0,
+    "revenue": 314466.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 41,
+    "spend": 62087.0,
+    "revenue": 239292.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 42,
+    "spend": 100894.0,
+    "revenue": 429044.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 43,
+    "spend": 105711.0,
+    "revenue": 402936.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 44,
+    "spend": 57432.0,
+    "revenue": 246237.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 45,
+    "spend": 72228.0,
+    "revenue": 271817.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 46,
+    "spend": 31099.0,
+    "revenue": 159679.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 47,
+    "spend": 46758.0,
+    "revenue": 203640.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 48,
+    "spend": 41963.0,
+    "revenue": 204334.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 49,
+    "spend": 34284.0,
+    "revenue": 215684.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 50,
+    "spend": 54456.0,
+    "revenue": 211640.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 51,
+    "spend": 96864.0,
+    "revenue": 294248.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 52,
+    "spend": 58479.0,
+    "revenue": 225782.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 53,
+    "spend": 109642.0,
+    "revenue": 393037.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 54,
+    "spend": 46210.0,
+    "revenue": 191966.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 55,
+    "spend": 80638.0,
+    "revenue": 393992.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 56,
+    "spend": 84792.0,
+    "revenue": 378652.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 57,
+    "spend": 52849.0,
+    "revenue": 302919.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 58,
+    "spend": 59162.0,
+    "revenue": 307213.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 59,
+    "spend": 73521.0,
+    "revenue": 243223.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 60,
+    "spend": 160137.0,
+    "revenue": 469472.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 61,
+    "spend": 40002.0,
+    "revenue": 232012.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 62,
+    "spend": 122379.0,
+    "revenue": 423209.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 63,
+    "spend": 58742.0,
+    "revenue": 301646.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 64,
+    "spend": 101049.0,
+    "revenue": 436845.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 65,
+    "spend": 98773.0,
+    "revenue": 338706.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 66,
+    "spend": 146356.0,
+    "revenue": 532856.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 67,
+    "spend": 37529.0,
+    "revenue": 215584.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 68,
+    "spend": 21994.0,
+    "revenue": 150032.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 69,
+    "spend": 24723.0,
+    "revenue": 122441.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 70,
+    "spend": 83636.0,
+    "revenue": 327609.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 71,
+    "spend": 78388.0,
+    "revenue": 438472.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 72,
+    "spend": 64839.0,
+    "revenue": 255056.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 73,
+    "spend": 147205.0,
+    "revenue": 526093.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 74,
+    "spend": 70790.0,
+    "revenue": 209385.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 75,
+    "spend": 226047.0,
+    "revenue": 792446.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 76,
+    "spend": 74722.0,
+    "revenue": 352594.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 77,
+    "spend": 47733.0,
+    "revenue": 195185.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 78,
+    "spend": 22433.0,
+    "revenue": 135850.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 79,
+    "spend": 76524.0,
+    "revenue": 341024.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 80,
+    "spend": 65467.0,
+    "revenue": 264387.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 81,
+    "spend": 62883.0,
+    "revenue": 256444.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 82,
+    "spend": 34328.0,
+    "revenue": 178824.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 83,
+    "spend": 79742.0,
+    "revenue": 324937.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 84,
+    "spend": 75854.0,
+    "revenue": 308137.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 85,
+    "spend": 60737.0,
+    "revenue": 265030.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 86,
+    "spend": 43298.0,
+    "revenue": 223875.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 87,
+    "spend": 53983.0,
+    "revenue": 262427.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 88,
+    "spend": 66645.0,
+    "revenue": 228062.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 89,
+    "spend": 35106.0,
+    "revenue": 151657.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 90,
+    "spend": 68994.0,
+    "revenue": 252692.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 91,
+    "spend": 80034.0,
+    "revenue": 293235.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 92,
+    "spend": 86669.0,
+    "revenue": 319384.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 93,
+    "spend": 59060.0,
+    "revenue": 241810.0
+   },
+   {
+    "platform": "Facebook",
+    "week": 94,
+    "spend": 88633.0,
+    "revenue": 311615.0
+   },
+   {
+    "platform": "Google",
+    "week": 0,
+    "spend": 35152.0,
+    "revenue": 227846.0
+   },
+   {
+    "platform": "Google",
+    "week": 1,
+    "spend": 20698.0,
+    "revenue": 180999.0
+   },
+   {
+    "platform": "Google",
+    "week": 2,
+    "spend": 25150.0,
+    "revenue": 182157.0
+   },
+   {
+    "platform": "Google",
+    "week": 3,
+    "spend": 15121.0,
+    "revenue": 156562.0
+   },
+   {
+    "platform": "Google",
+    "week": 4,
+    "spend": 45171.0,
+    "revenue": 281907.0
+   },
+   {
+    "platform": "Google",
+    "week": 5,
+    "spend": 29535.0,
+    "revenue": 173020.0
+   },
+   {
+    "platform": "Google",
+    "week": 6,
+    "spend": 19113.0,
+    "revenue": 110450.0
+   },
+   {
+    "platform": "Google",
+    "week": 7,
+    "spend": 16282.0,
+    "revenue": 171082.0
+   },
+   {
+    "platform": "Google",
+    "week": 8,
+    "spend": 17832.0,
+    "revenue": 125954.0
+   },
+   {
+    "platform": "Google",
+    "week": 9,
+    "spend": 27915.0,
+    "revenue": 202327.0
+   },
+   {
+    "platform": "Google",
+    "week": 10,
+    "spend": 12089.0,
+    "revenue": 149598.0
+   },
+   {
+    "platform": "Google",
+    "week": 11,
+    "spend": 53089.0,
+    "revenue": 346423.0
+   },
+   {
+    "platform": "Google",
+    "week": 12,
+    "spend": 27370.0,
+    "revenue": 232358.0
+   },
+   {
+    "platform": "Google",
+    "week": 13,
+    "spend": 20094.0,
+    "revenue": 156351.0
+   },
+   {
+    "platform": "Google",
+    "week": 14,
+    "spend": 16045.0,
+    "revenue": 168279.0
+   },
+   {
+    "platform": "Google",
+    "week": 15,
+    "spend": 27603.0,
+    "revenue": 220439.0
+   },
+   {
+    "platform": "Google",
+    "week": 16,
+    "spend": 21342.0,
+    "revenue": 161307.0
+   },
+   {
+    "platform": "Google",
+    "week": 17,
+    "spend": 25840.0,
+    "revenue": 179348.0
+   },
+   {
+    "platform": "Google",
+    "week": 18,
+    "spend": 20854.0,
+    "revenue": 171368.0
+   },
+   {
+    "platform": "Google",
+    "week": 19,
+    "spend": 15706.0,
+    "revenue": 112468.0
+   },
+   {
+    "platform": "Google",
+    "week": 20,
+    "spend": 21714.0,
+    "revenue": 171553.0
+   },
+   {
+    "platform": "Google",
+    "week": 21,
+    "spend": 21978.0,
+    "revenue": 160935.0
+   },
+   {
+    "platform": "Google",
+    "week": 22,
+    "spend": 19413.0,
+    "revenue": 114615.0
+   },
+   {
+    "platform": "Google",
+    "week": 23,
+    "spend": 26506.0,
+    "revenue": 169472.0
+   },
+   {
+    "platform": "Google",
+    "week": 24,
+    "spend": 29367.0,
+    "revenue": 172466.0
+   },
+   {
+    "platform": "Google",
+    "week": 25,
+    "spend": 14569.0,
+    "revenue": 131824.0
+   },
+   {
+    "platform": "Google",
+    "week": 26,
+    "spend": 36388.0,
+    "revenue": 226665.0
+   },
+   {
+    "platform": "Google",
+    "week": 27,
+    "spend": 40411.0,
+    "revenue": 223846.0
+   },
+   {
+    "platform": "Google",
+    "week": 28,
+    "spend": 9183.0,
+    "revenue": 82634.0
+   },
+   {
+    "platform": "Google",
+    "week": 29,
+    "spend": 24937.0,
+    "revenue": 251904.0
+   },
+   {
+    "platform": "Google",
+    "week": 30,
+    "spend": 11621.0,
+    "revenue": 110326.0
+   },
+   {
+    "platform": "Google",
+    "week": 31,
+    "spend": 44028.0,
+    "revenue": 203125.0
+   },
+   {
+    "platform": "Google",
+    "week": 32,
+    "spend": 78336.0,
+    "revenue": 423770.0
+   },
+   {
+    "platform": "Google",
+    "week": 33,
+    "spend": 32871.0,
+    "revenue": 267942.0
+   },
+   {
+    "platform": "Google",
+    "week": 34,
+    "spend": 21670.0,
+    "revenue": 131875.0
+   },
+   {
+    "platform": "Google",
+    "week": 35,
+    "spend": 29568.0,
+    "revenue": 224791.0
+   },
+   {
+    "platform": "Google",
+    "week": 36,
+    "spend": 22298.0,
+    "revenue": 157780.0
+   },
+   {
+    "platform": "Google",
+    "week": 37,
+    "spend": 14895.0,
+    "revenue": 224952.0
+   },
+   {
+    "platform": "Google",
+    "week": 38,
+    "spend": 22758.0,
+    "revenue": 168895.0
+   },
+   {
+    "platform": "Google",
+    "week": 39,
+    "spend": 22702.0,
+    "revenue": 216837.0
+   },
+   {
+    "platform": "Google",
+    "week": 40,
+    "spend": 29029.0,
+    "revenue": 215510.0
+   },
+   {
+    "platform": "Google",
+    "week": 41,
+    "spend": 15132.0,
+    "revenue": 158999.0
+   },
+   {
+    "platform": "Google",
+    "week": 42,
+    "spend": 28354.0,
+    "revenue": 190181.0
+   },
+   {
+    "platform": "Google",
+    "week": 43,
+    "spend": 54672.0,
+    "revenue": 287947.0
+   },
+   {
+    "platform": "Google",
+    "week": 44,
+    "spend": 30697.0,
+    "revenue": 222911.0
+   },
+   {
+    "platform": "Google",
+    "week": 45,
+    "spend": 72058.0,
+    "revenue": 350735.0
+   },
+   {
+    "platform": "Google",
+    "week": 46,
+    "spend": 33116.0,
+    "revenue": 232399.0
+   },
+   {
+    "platform": "Google",
+    "week": 47,
+    "spend": 26156.0,
+    "revenue": 163677.0
+   },
+   {
+    "platform": "Google",
+    "week": 48,
+    "spend": 11819.0,
+    "revenue": 93024.0
+   },
+   {
+    "platform": "Google",
+    "week": 49,
+    "spend": 71532.0,
+    "revenue": 226366.0
+   },
+   {
+    "platform": "Google",
+    "week": 50,
+    "spend": 67977.0,
+    "revenue": 405417.0
+   },
+   {
+    "platform": "Google",
+    "week": 51,
+    "spend": 23805.0,
+    "revenue": 193439.0
+   },
+   {
+    "platform": "Google",
+    "week": 52,
+    "spend": 32368.0,
+    "revenue": 256377.0
+   },
+   {
+    "platform": "Google",
+    "week": 53,
+    "spend": 34470.0,
+    "revenue": 245585.0
+   },
+   {
+    "platform": "Google",
+    "week": 54,
+    "spend": 27622.0,
+    "revenue": 188834.0
+   },
+   {
+    "platform": "Google",
+    "week": 55,
+    "spend": 16679.0,
+    "revenue": 148097.0
+   },
+   {
+    "platform": "Google",
+    "week": 56,
+    "spend": 46394.0,
+    "revenue": 206649.0
+   },
+   {
+    "platform": "Google",
+    "week": 57,
+    "spend": 30047.0,
+    "revenue": 167961.0
+   },
+   {
+    "platform": "Google",
+    "week": 58,
+    "spend": 61273.0,
+    "revenue": 393506.0
+   },
+   {
+    "platform": "Google",
+    "week": 59,
+    "spend": 24451.0,
+    "revenue": 201692.0
+   },
+   {
+    "platform": "Google",
+    "week": 60,
+    "spend": 45495.0,
+    "revenue": 199662.0
+   },
+   {
+    "platform": "Google",
+    "week": 61,
+    "spend": 56754.0,
+    "revenue": 337736.0
+   },
+   {
+    "platform": "Google",
+    "week": 62,
+    "spend": 71074.0,
+    "revenue": 410538.0
+   },
+   {
+    "platform": "Google",
+    "week": 63,
+    "spend": 21032.0,
+    "revenue": 194055.0
+   },
+   {
+    "platform": "Google",
+    "week": 64,
+    "spend": 53698.0,
+    "revenue": 333449.0
+   },
+   {
+    "platform": "Google",
+    "week": 65,
+    "spend": 28999.0,
+    "revenue": 219511.0
+   },
+   {
+    "platform": "Google",
+    "week": 66,
+    "spend": 21206.0,
+    "revenue": 174213.0
+   },
+   {
+    "platform": "Google",
+    "week": 67,
+    "spend": 35259.0,
+    "revenue": 319963.0
+   },
+   {
+    "platform": "Google",
+    "week": 68,
+    "spend": 31365.0,
+    "revenue": 197340.0
+   },
+   {
+    "platform": "Google",
+    "week": 69,
+    "spend": 40777.0,
+    "revenue": 263678.0
+   },
+   {
+    "platform": "Google",
+    "week": 70,
+    "spend": 22877.0,
+    "revenue": 190625.0
+   },
+   {
+    "platform": "Google",
+    "week": 71,
+    "spend": 34944.0,
+    "revenue": 251990.0
+   },
+   {
+    "platform": "Google",
+    "week": 72,
+    "spend": 50472.0,
+    "revenue": 296530.0
+   },
+   {
+    "platform": "Google",
+    "week": 73,
+    "spend": 20354.0,
+    "revenue": 160405.0
+   },
+   {
+    "platform": "Google",
+    "week": 74,
+    "spend": 47264.0,
+    "revenue": 262186.0
+   },
+   {
+    "platform": "Google",
+    "week": 75,
+    "spend": 11342.0,
+    "revenue": 130006.0
+   },
+   {
+    "platform": "Google",
+    "week": 76,
+    "spend": 13901.0,
+    "revenue": 138200.0
+   },
+   {
+    "platform": "Google",
+    "week": 77,
+    "spend": 40372.0,
+    "revenue": 334717.0
+   },
+   {
+    "platform": "Google",
+    "week": 78,
+    "spend": 24607.0,
+    "revenue": 208150.0
+   },
+   {
+    "platform": "Google",
+    "week": 79,
+    "spend": 35037.0,
+    "revenue": 223459.0
+   },
+   {
+    "platform": "Google",
+    "week": 80,
+    "spend": 47226.0,
+    "revenue": 269279.0
+   },
+   {
+    "platform": "Google",
+    "week": 81,
+    "spend": 47574.0,
+    "revenue": 373625.0
+   },
+   {
+    "platform": "Google",
+    "week": 82,
+    "spend": 22449.0,
+    "revenue": 231010.0
+   },
+   {
+    "platform": "Google",
+    "week": 83,
+    "spend": 61379.0,
+    "revenue": 288081.0
+   },
+   {
+    "platform": "Google",
+    "week": 84,
+    "spend": 23544.0,
+    "revenue": 138541.0
+   },
+   {
+    "platform": "Google",
+    "week": 85,
+    "spend": 75134.0,
+    "revenue": 403978.0
+   },
+   {
+    "platform": "Google",
+    "week": 86,
+    "spend": 29850.0,
+    "revenue": 216446.0
+   },
+   {
+    "platform": "Google",
+    "week": 87,
+    "spend": 18721.0,
+    "revenue": 176744.0
+   },
+   {
+    "platform": "Google",
+    "week": 88,
+    "spend": 38409.0,
+    "revenue": 249652.0
+   },
+   {
+    "platform": "Google",
+    "week": 89,
+    "spend": 27231.0,
+    "revenue": 148134.0
+   },
+   {
+    "platform": "Google",
+    "week": 90,
+    "spend": 85491.0,
+    "revenue": 404186.0
+   },
+   {
+    "platform": "Google",
+    "week": 91,
+    "spend": 21176.0,
+    "revenue": 182353.0
+   },
+   {
+    "platform": "Google",
+    "week": 92,
+    "spend": 14639.0,
+    "revenue": 164941.0
+   },
+   {
+    "platform": "Google",
+    "week": 93,
+    "spend": 85613.0,
+    "revenue": 373813.0
+   },
+   {
+    "platform": "Google",
+    "week": 94,
+    "spend": 28270.0,
+    "revenue": 192277.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 0,
+    "spend": 16412.0,
+    "revenue": 125909.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 1,
+    "spend": 29536.0,
+    "revenue": 136888.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 2,
+    "spend": 41029.0,
+    "revenue": 230534.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 3,
+    "spend": 33564.0,
+    "revenue": 185618.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 4,
+    "spend": 19931.0,
+    "revenue": 101303.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 5,
+    "spend": 36691.0,
+    "revenue": 205481.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 6,
+    "spend": 23030.0,
+    "revenue": 129491.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 7,
+    "spend": 26754.0,
+    "revenue": 134025.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 8,
+    "spend": 37294.0,
+    "revenue": 201350.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 9,
+    "spend": 44106.0,
+    "revenue": 215086.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 10,
+    "spend": 39256.0,
+    "revenue": 171319.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 11,
+    "spend": 25040.0,
+    "revenue": 95218.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 12,
+    "spend": 24390.0,
+    "revenue": 118428.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 13,
+    "spend": 24307.0,
+    "revenue": 135411.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 14,
+    "spend": 16479.0,
+    "revenue": 126921.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 15,
+    "spend": 23537.0,
+    "revenue": 111548.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 16,
+    "spend": 21005.0,
+    "revenue": 68932.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 17,
+    "spend": 23209.0,
+    "revenue": 142771.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 18,
+    "spend": 28035.0,
+    "revenue": 162708.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 19,
+    "spend": 15254.0,
+    "revenue": 83931.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 20,
+    "spend": 56785.0,
+    "revenue": 270123.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 21,
+    "spend": 18506.0,
+    "revenue": 80458.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 22,
+    "spend": 33631.0,
+    "revenue": 127601.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 23,
+    "spend": 33660.0,
+    "revenue": 163288.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 24,
+    "spend": 32885.0,
+    "revenue": 184304.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 25,
+    "spend": 62705.0,
+    "revenue": 306071.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 26,
+    "spend": 15209.0,
+    "revenue": 81691.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 27,
+    "spend": 35528.0,
+    "revenue": 219078.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 28,
+    "spend": 18581.0,
+    "revenue": 129654.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 29,
+    "spend": 22516.0,
+    "revenue": 115102.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 30,
+    "spend": 18280.0,
+    "revenue": 84408.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 31,
+    "spend": 32856.0,
+    "revenue": 131730.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 32,
+    "spend": 21492.0,
+    "revenue": 138605.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 33,
+    "spend": 49374.0,
+    "revenue": 222925.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 34,
+    "spend": 38859.0,
+    "revenue": 164812.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 35,
+    "spend": 68701.0,
+    "revenue": 318785.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 36,
+    "spend": 34925.0,
+    "revenue": 140580.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 37,
+    "spend": 34412.0,
+    "revenue": 151682.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 38,
+    "spend": 28797.0,
+    "revenue": 132424.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 39,
+    "spend": 43596.0,
+    "revenue": 165421.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 40,
+    "spend": 64089.0,
+    "revenue": 282785.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 41,
+    "spend": 20867.0,
+    "revenue": 115112.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 42,
+    "spend": 16441.0,
+    "revenue": 103094.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 43,
+    "spend": 41898.0,
+    "revenue": 178422.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 44,
+    "spend": 36257.0,
+    "revenue": 179778.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 45,
+    "spend": 113444.0,
+    "revenue": 410300.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 46,
+    "spend": 24056.0,
+    "revenue": 134077.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 47,
+    "spend": 11081.0,
+    "revenue": 73959.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 48,
+    "spend": 31030.0,
+    "revenue": 149149.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 49,
+    "spend": 18856.0,
+    "revenue": 142225.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 50,
+    "spend": 38828.0,
+    "revenue": 157577.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 51,
+    "spend": 40808.0,
+    "revenue": 213961.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 52,
+    "spend": 28830.0,
+    "revenue": 176686.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 53,
+    "spend": 35710.0,
+    "revenue": 179401.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 54,
+    "spend": 38825.0,
+    "revenue": 170870.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 55,
+    "spend": 22701.0,
+    "revenue": 126026.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 56,
+    "spend": 13939.0,
+    "revenue": 74719.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 57,
+    "spend": 38165.0,
+    "revenue": 158847.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 58,
+    "spend": 36213.0,
+    "revenue": 153654.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 59,
+    "spend": 39024.0,
+    "revenue": 178895.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 60,
+    "spend": 15678.0,
+    "revenue": 105248.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 61,
+    "spend": 28646.0,
+    "revenue": 138946.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 62,
+    "spend": 42301.0,
+    "revenue": 203196.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 63,
+    "spend": 35218.0,
+    "revenue": 189424.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 64,
+    "spend": 31061.0,
+    "revenue": 143392.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 65,
+    "spend": 15616.0,
+    "revenue": 95558.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 66,
+    "spend": 47278.0,
+    "revenue": 213011.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 67,
+    "spend": 24648.0,
+    "revenue": 120263.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 68,
+    "spend": 40262.0,
+    "revenue": 202110.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 69,
+    "spend": 25807.0,
+    "revenue": 120318.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 70,
+    "spend": 53113.0,
+    "revenue": 230150.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 71,
+    "spend": 39224.0,
+    "revenue": 198604.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 72,
+    "spend": 42381.0,
+    "revenue": 186320.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 73,
+    "spend": 24195.0,
+    "revenue": 150753.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 74,
+    "spend": 68398.0,
+    "revenue": 257361.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 75,
+    "spend": 31855.0,
+    "revenue": 155623.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 76,
+    "spend": 68132.0,
+    "revenue": 291621.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 77,
+    "spend": 44230.0,
+    "revenue": 238339.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 78,
+    "spend": 36585.0,
+    "revenue": 150312.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 79,
+    "spend": 52217.0,
+    "revenue": 254130.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 80,
+    "spend": 39511.0,
+    "revenue": 228572.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 81,
+    "spend": 33862.0,
+    "revenue": 187864.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 82,
+    "spend": 11213.0,
+    "revenue": 41788.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 83,
+    "spend": 62262.0,
+    "revenue": 238052.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 84,
+    "spend": 23829.0,
+    "revenue": 132477.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 85,
+    "spend": 54282.0,
+    "revenue": 245517.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 86,
+    "spend": 46182.0,
+    "revenue": 245298.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 87,
+    "spend": 27969.0,
+    "revenue": 108758.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 88,
+    "spend": 43172.0,
+    "revenue": 233519.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 89,
+    "spend": 62631.0,
+    "revenue": 255272.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 90,
+    "spend": 43852.0,
+    "revenue": 258933.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 91,
+    "spend": 63265.0,
+    "revenue": 302066.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 92,
+    "spend": 24418.0,
+    "revenue": 99849.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 93,
+    "spend": 32077.0,
+    "revenue": 150878.0
+   },
+   {
+    "platform": "Instagram",
+    "week": 94,
+    "spend": 30386.0,
+    "revenue": 136076.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 0,
+    "spend": 55225.0,
+    "revenue": 102009.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 1,
+    "spend": 34344.0,
+    "revenue": 60835.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 2,
+    "spend": 61077.0,
+    "revenue": 117959.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 3,
+    "spend": 54131.0,
+    "revenue": 96455.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 4,
+    "spend": 32414.0,
+    "revenue": 72427.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 5,
+    "spend": 43203.0,
+    "revenue": 99586.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 6,
+    "spend": 23483.0,
+    "revenue": 72388.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 7,
+    "spend": 23443.0,
+    "revenue": 28467.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 8,
+    "spend": 39905.0,
+    "revenue": 85595.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 9,
+    "spend": 50073.0,
+    "revenue": 109045.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 10,
+    "spend": 30501.0,
+    "revenue": 59856.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 11,
+    "spend": 23296.0,
+    "revenue": 43828.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 12,
+    "spend": 48320.0,
+    "revenue": 85714.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 13,
+    "spend": 55550.0,
+    "revenue": 94697.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 14,
+    "spend": 46544.0,
+    "revenue": 70925.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 15,
+    "spend": 49807.0,
+    "revenue": 87643.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 16,
+    "spend": 30205.0,
+    "revenue": 67051.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 17,
+    "spend": 46653.0,
+    "revenue": 124117.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 18,
+    "spend": 35375.0,
+    "revenue": 66554.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 19,
+    "spend": 45114.0,
+    "revenue": 88879.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 20,
+    "spend": 53600.0,
+    "revenue": 113589.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 21,
+    "spend": 56622.0,
+    "revenue": 150839.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 22,
+    "spend": 18114.0,
+    "revenue": 45585.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 23,
+    "spend": 83429.0,
+    "revenue": 201222.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 24,
+    "spend": 74152.0,
+    "revenue": 139336.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 25,
+    "spend": 27387.0,
+    "revenue": 27322.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 26,
+    "spend": 33860.0,
+    "revenue": 52297.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 27,
+    "spend": 103036.0,
+    "revenue": 192433.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 28,
+    "spend": 43551.0,
+    "revenue": 84314.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 29,
+    "spend": 65133.0,
+    "revenue": 140872.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 30,
+    "spend": 30073.0,
+    "revenue": 66336.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 31,
+    "spend": 29978.0,
+    "revenue": 66716.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 32,
+    "spend": 25604.0,
+    "revenue": 33270.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 33,
+    "spend": 35818.0,
+    "revenue": 65569.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 34,
+    "spend": 21058.0,
+    "revenue": 51198.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 35,
+    "spend": 36747.0,
+    "revenue": 113241.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 36,
+    "spend": 68019.0,
+    "revenue": 166863.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 37,
+    "spend": 19803.0,
+    "revenue": 43206.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 38,
+    "spend": 81771.0,
+    "revenue": 153808.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 39,
+    "spend": 39404.0,
+    "revenue": 56753.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 40,
+    "spend": 54687.0,
+    "revenue": 126492.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 41,
+    "spend": 25632.0,
+    "revenue": 39743.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 42,
+    "spend": 31313.0,
+    "revenue": 38049.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 43,
+    "spend": 37043.0,
+    "revenue": 76623.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 44,
+    "spend": 23344.0,
+    "revenue": 50871.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 45,
+    "spend": 26288.0,
+    "revenue": 63126.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 46,
+    "spend": 73833.0,
+    "revenue": 168669.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 47,
+    "spend": 23827.0,
+    "revenue": 63810.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 48,
+    "spend": 19525.0,
+    "revenue": 43171.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 49,
+    "spend": 174322.0,
+    "revenue": 305758.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 50,
+    "spend": 24980.0,
+    "revenue": 52432.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 51,
+    "spend": 38387.0,
+    "revenue": 53575.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 52,
+    "spend": 31190.0,
+    "revenue": 85418.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 53,
+    "spend": 42412.0,
+    "revenue": 57424.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 54,
+    "spend": 117984.0,
+    "revenue": 233758.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 55,
+    "spend": 75386.0,
+    "revenue": 147787.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 56,
+    "spend": 52318.0,
+    "revenue": 115876.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 57,
+    "spend": 36130.0,
+    "revenue": 67908.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 58,
+    "spend": 11623.0,
+    "revenue": 19923.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 59,
+    "spend": 17478.0,
+    "revenue": 60335.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 60,
+    "spend": 35805.0,
+    "revenue": 89331.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 61,
+    "spend": 56640.0,
+    "revenue": 126617.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 62,
+    "spend": 52874.0,
+    "revenue": 121887.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 63,
+    "spend": 69842.0,
+    "revenue": 117554.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 64,
+    "spend": 62170.0,
+    "revenue": 134322.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 65,
+    "spend": 23841.0,
+    "revenue": 67116.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 66,
+    "spend": 25882.0,
+    "revenue": 53840.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 67,
+    "spend": 76789.0,
+    "revenue": 201192.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 68,
+    "spend": 53160.0,
+    "revenue": 113585.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 69,
+    "spend": 19659.0,
+    "revenue": 57887.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 70,
+    "spend": 65311.0,
+    "revenue": 122836.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 71,
+    "spend": 28320.0,
+    "revenue": 59146.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 72,
+    "spend": 25762.0,
+    "revenue": 57615.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 73,
+    "spend": 48533.0,
+    "revenue": 80674.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 74,
+    "spend": 67014.0,
+    "revenue": 114914.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 75,
+    "spend": 98400.0,
+    "revenue": 231956.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 76,
+    "spend": 23665.0,
+    "revenue": 79171.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 77,
+    "spend": 50951.0,
+    "revenue": 133014.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 78,
+    "spend": 55996.0,
+    "revenue": 109203.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 79,
+    "spend": 58178.0,
+    "revenue": 103916.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 80,
+    "spend": 36763.0,
+    "revenue": 94870.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 81,
+    "spend": 16572.0,
+    "revenue": 30973.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 82,
+    "spend": 65481.0,
+    "revenue": 145602.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 83,
+    "spend": 43612.0,
+    "revenue": 121212.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 84,
+    "spend": 21595.0,
+    "revenue": 31222.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 85,
+    "spend": 22748.0,
+    "revenue": 64658.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 86,
+    "spend": 18227.0,
+    "revenue": 44301.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 87,
+    "spend": 32919.0,
+    "revenue": 91936.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 88,
+    "spend": 88617.0,
+    "revenue": 149329.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 89,
+    "spend": 80166.0,
+    "revenue": 118253.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 90,
+    "spend": 130070.0,
+    "revenue": 228410.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 91,
+    "spend": 54538.0,
+    "revenue": 103318.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 92,
+    "spend": 16423.0,
+    "revenue": 32391.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 93,
+    "spend": 80713.0,
+    "revenue": 121257.0
+   },
+   {
+    "platform": "TikTok",
+    "week": 94,
+    "spend": 51076.0,
+    "revenue": 105926.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 0,
+    "spend": 11708.0,
+    "revenue": 67305.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 1,
+    "spend": 20347.0,
+    "revenue": 102102.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 2,
+    "spend": 39524.0,
+    "revenue": 167952.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 3,
+    "spend": 30627.0,
+    "revenue": 119880.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 4,
+    "spend": 25441.0,
+    "revenue": 95743.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 5,
+    "spend": 39235.0,
+    "revenue": 212992.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 6,
+    "spend": 43198.0,
+    "revenue": 177555.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 7,
+    "spend": 44111.0,
+    "revenue": 171254.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 8,
+    "spend": 33899.0,
+    "revenue": 122278.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 9,
+    "spend": 33195.0,
+    "revenue": 136340.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 10,
+    "spend": 25459.0,
+    "revenue": 128766.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 11,
+    "spend": 52455.0,
+    "revenue": 211054.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 12,
+    "spend": 46293.0,
+    "revenue": 180835.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 13,
+    "spend": 29585.0,
+    "revenue": 109728.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 14,
+    "spend": 35082.0,
+    "revenue": 131446.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 15,
+    "spend": 28087.0,
+    "revenue": 130998.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 16,
+    "spend": 18094.0,
+    "revenue": 85658.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 17,
+    "spend": 41275.0,
+    "revenue": 165481.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 18,
+    "spend": 14251.0,
+    "revenue": 50636.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 19,
+    "spend": 21142.0,
+    "revenue": 141555.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 20,
+    "spend": 20918.0,
+    "revenue": 129206.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 21,
+    "spend": 14115.0,
+    "revenue": 68132.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 22,
+    "spend": 34826.0,
+    "revenue": 146622.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 23,
+    "spend": 29907.0,
+    "revenue": 141153.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 24,
+    "spend": 51352.0,
+    "revenue": 211230.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 25,
+    "spend": 21355.0,
+    "revenue": 83649.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 26,
+    "spend": 16323.0,
+    "revenue": 64677.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 27,
+    "spend": 146685.0,
+    "revenue": 491908.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 28,
+    "spend": 22834.0,
+    "revenue": 145207.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 29,
+    "spend": 37211.0,
+    "revenue": 142339.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 30,
+    "spend": 33601.0,
+    "revenue": 133326.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 31,
+    "spend": 19150.0,
+    "revenue": 91453.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 32,
+    "spend": 52843.0,
+    "revenue": 237329.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 33,
+    "spend": 34159.0,
+    "revenue": 129695.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 34,
+    "spend": 18463.0,
+    "revenue": 86799.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 35,
+    "spend": 40485.0,
+    "revenue": 177991.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 36,
+    "spend": 43626.0,
+    "revenue": 193791.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 37,
+    "spend": 80643.0,
+    "revenue": 341117.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 38,
+    "spend": 20375.0,
+    "revenue": 108034.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 39,
+    "spend": 32766.0,
+    "revenue": 195267.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 40,
+    "spend": 12797.0,
+    "revenue": 58805.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 41,
+    "spend": 30280.0,
+    "revenue": 115376.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 42,
+    "spend": 30476.0,
+    "revenue": 117697.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 43,
+    "spend": 25432.0,
+    "revenue": 99089.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 44,
+    "spend": 37804.0,
+    "revenue": 157312.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 45,
+    "spend": 31396.0,
+    "revenue": 131654.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 46,
+    "spend": 25255.0,
+    "revenue": 115733.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 47,
+    "spend": 27994.0,
+    "revenue": 116690.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 48,
+    "spend": 106111.0,
+    "revenue": 469596.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 49,
+    "spend": 20434.0,
+    "revenue": 106940.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 50,
+    "spend": 32573.0,
+    "revenue": 158008.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 51,
+    "spend": 18575.0,
+    "revenue": 122114.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 52,
+    "spend": 46906.0,
+    "revenue": 247769.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 53,
+    "spend": 37171.0,
+    "revenue": 179682.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 54,
+    "spend": 81882.0,
+    "revenue": 303900.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 55,
+    "spend": 42652.0,
+    "revenue": 163106.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 56,
+    "spend": 21533.0,
+    "revenue": 101654.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 57,
+    "spend": 35733.0,
+    "revenue": 149577.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 58,
+    "spend": 33532.0,
+    "revenue": 162522.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 59,
+    "spend": 44610.0,
+    "revenue": 155782.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 60,
+    "spend": 36831.0,
+    "revenue": 189561.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 61,
+    "spend": 90576.0,
+    "revenue": 309734.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 62,
+    "spend": 57804.0,
+    "revenue": 253491.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 63,
+    "spend": 21262.0,
+    "revenue": 115704.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 64,
+    "spend": 95526.0,
+    "revenue": 327033.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 65,
+    "spend": 29753.0,
+    "revenue": 133356.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 66,
+    "spend": 39309.0,
+    "revenue": 184695.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 67,
+    "spend": 52584.0,
+    "revenue": 226912.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 68,
+    "spend": 87279.0,
+    "revenue": 342990.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 69,
+    "spend": 81610.0,
+    "revenue": 343651.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 70,
+    "spend": 66764.0,
+    "revenue": 274069.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 71,
+    "spend": 36456.0,
+    "revenue": 180314.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 72,
+    "spend": 36977.0,
+    "revenue": 161529.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 73,
+    "spend": 60215.0,
+    "revenue": 230930.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 74,
+    "spend": 52233.0,
+    "revenue": 207174.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 75,
+    "spend": 31586.0,
+    "revenue": 156352.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 76,
+    "spend": 17883.0,
+    "revenue": 86621.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 77,
+    "spend": 19707.0,
+    "revenue": 85737.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 78,
+    "spend": 56896.0,
+    "revenue": 220591.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 79,
+    "spend": 28241.0,
+    "revenue": 144204.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 80,
+    "spend": 52277.0,
+    "revenue": 206990.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 81,
+    "spend": 21128.0,
+    "revenue": 84796.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 82,
+    "spend": 35137.0,
+    "revenue": 137019.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 83,
+    "spend": 79944.0,
+    "revenue": 246834.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 84,
+    "spend": 26136.0,
+    "revenue": 150864.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 85,
+    "spend": 49730.0,
+    "revenue": 201172.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 86,
+    "spend": 65181.0,
+    "revenue": 191145.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 87,
+    "spend": 50896.0,
+    "revenue": 205779.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 88,
+    "spend": 34717.0,
+    "revenue": 163963.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 89,
+    "spend": 50054.0,
+    "revenue": 158529.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 90,
+    "spend": 42901.0,
+    "revenue": 212589.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 91,
+    "spend": 41020.0,
+    "revenue": 179862.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 92,
+    "spend": 23833.0,
+    "revenue": 83317.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 93,
+    "spend": 25829.0,
+    "revenue": 146345.0
+   },
+   {
+    "platform": "YouTube",
+    "week": 94,
+    "spend": 57104.0,
+    "revenue": 238124.0
+   }
+  ],
+  "curves": {
+   "Facebook": {
+    "a": 88.25748371241839,
+    "b": 0.7278,
+    "max_weekly_spend": 226047.0,
+    "avg_weekly_spend": 70617.0,
+    "past_share": 0.3111,
+    "average_roas": 4.15
+   },
+   "Google": {
+    "a": 390.0820333829266,
+    "b": 0.6117,
+    "max_weekly_spend": 85613.0,
+    "avg_weekly_spend": 32720.0,
+    "past_share": 0.1437,
+    "average_roas": 6.69
+   },
+   "Instagram": {
+    "a": 45.06683255182572,
+    "b": 0.7882,
+    "max_weekly_spend": 113444.0,
+    "avg_weekly_spend": 35021.0,
+    "past_share": 0.1558,
+    "average_roas": 4.81
+   },
+   "TikTok": {
+    "a": 6.103121876719888,
+    "b": 0.8995,
+    "max_weekly_spend": 174322.0,
+    "avg_weekly_spend": 47072.0,
+    "past_share": 0.2076,
+    "average_roas": 2.04
+   },
+   "YouTube": {
+    "a": 25.673949448636982,
+    "b": 0.8313,
+    "max_weekly_spend": 146685.0,
+    "avg_weekly_spend": 40033.0,
+    "past_share": 0.1818,
+    "average_roas": 4.17
+   }
+  },
+  "true_slope": {
+   "Facebook": 0.7,
+   "Instagram": 0.72,
+   "Google": 0.55,
+   "TikTok": 0.85,
+   "YouTube": 0.78
+  },
+  "benchmark": {
+   "runs": [
+    {
+     "records": 10000,
+     "pandas": 0.009,
+     "mapreduce": 0.07,
+     "spark": 0.098
+    },
+    {
+     "records": 100000,
+     "pandas": 0.078,
+     "mapreduce": 0.096,
+     "spark": 0.131
+    },
+    {
+     "records": 1000000,
+     "pandas": 0.678,
+     "mapreduce": 0.253,
+     "spark": 0.231
+    },
+    {
+     "records": 10000000,
+     "pandas": 7.91,
+     "mapreduce": 1.7,
+     "spark": 1.336
+    }
+   ],
+   "workers": [
+    {
+     "workers": 1,
+     "seconds": 11.7
+    },
+    {
+     "workers": 2,
+     "seconds": 5.9
+    },
+    {
+     "workers": 4,
+     "seconds": 3.0
+    },
+    {
+     "workers": 10,
+     "seconds": 1.7
+    }
+   ],
+   "pandas_memory_gb": [
+    {
+     "records": 10000,
+     "gb": 0.004
+    },
+    {
+     "records": 100000,
+     "gb": 0.041
+    },
+    {
+     "records": 1000000,
+     "gb": 0.407
+    },
+    {
+     "records": 10000000,
+     "gb": 4.066
+    }
+   ],
+   "spark_startup_s": 4.4,
+   "ram_gb": 16,
+   "cores": 10,
+   "file_mb": {
+    "10k": 0.9,
+    "100k": 8.1,
+    "1m": 77.7,
+    "10m": 759.8
+   }
+  },
+  "engine": {
+   "budget": 1000000,
+   "weeks": 4,
+   "min_share": 0.05,
+   "step": 1000
+  }
+ }
+}
