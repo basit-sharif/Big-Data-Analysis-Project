@@ -21,10 +21,20 @@ async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
       headers: { "Content-Type": "application/json", "X-Service-Token": TOKEN, ...(init.headers ?? {}) },
     });
   } catch {
-    throw new ServiceError("The analysis service isn't running. Start it with: cd MileStone-3/service && python3 -m uvicorn app:app --port 8000", 503);
+    throw new ServiceError(
+      process.env.NODE_ENV === "development"
+        ? "The analysis service isn't running. Start it with: cd MileStone-3/service && python3 -m uvicorn app:app --port 8000"
+        : "Couldn't reach the analysis service. It may be waking up; please try again in a minute.",
+      503,
+    );
   }
   const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new ServiceError(typeof body.detail === "string" ? body.detail : "The analysis service returned an error.", res.status);
+  if (!res.ok) {
+    if (typeof body.detail === "string") throw new ServiceError(body.detail, res.status);
+    // A sleeping host (e.g. a Hugging Face Space) answers with an HTML "starting" page and a 5xx code
+    if (res.status >= 500) throw new ServiceError("The analysis service is starting up. Please try again in a minute.", 503);
+    throw new ServiceError("The analysis service returned an error.", res.status);
+  }
   return body as T;
 }
 
