@@ -15,18 +15,18 @@ const LINKS = [
   { href: "/optimizer", label: "Optimizer" },
 ];
 
-export function Nav({ user }: { user?: ReactNode }) {
+export function Nav({ user, signedIn }: { user?: ReactNode; signedIn: boolean }) {
   const path = usePathname();
   if (path === "/signin") return null;
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-page/85 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 sm:px-6">
-        <Link href="/" className="flex shrink-0 items-center gap-2 font-semibold text-ink">
+        <Link href={signedIn ? "/" : "/signin"} className="flex shrink-0 items-center gap-2 font-semibold text-ink">
           <SentifyMark />
-          <span className="hidden text-xl tracking-tight lg:inline">Sentify</span>
+          <span className={`text-xl tracking-tight ${signedIn ? "hidden lg:inline" : ""}`}>Sentify</span>
         </Link>
         <nav aria-label="Main" className="-mx-1 flex min-w-0 flex-1 gap-1 overflow-x-auto px-1 text-sm">
-          {LINKS.map((l) => {
+          {signedIn && LINKS.map((l) => {
             const active = l.href === "/" ? path === "/" || path.startsWith("/analyses") : path.startsWith(l.href);
             return (
               <Link

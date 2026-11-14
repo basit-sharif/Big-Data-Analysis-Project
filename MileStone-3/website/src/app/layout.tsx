@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Google_Sans, Google_Sans_Code } from "next/font/google";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Nav, NavFallback } from "@/components/nav";
-import { UserMenu } from "@/components/user-menu";
+import { NavFallback } from "@/components/nav";
+import { SiteNav } from "@/components/user-menu";
 import { DATA_SOURCE } from "@/lib/data";
 import "./globals.css";
 
@@ -26,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col">
         <Suspense fallback={<NavFallback />}>
-          <Nav user={<Suspense fallback={null}><UserMenu /></Suspense>} />
+          <SiteNav />
         </Suspense>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">{children}</main>
         <footer className="border-t border-line">
