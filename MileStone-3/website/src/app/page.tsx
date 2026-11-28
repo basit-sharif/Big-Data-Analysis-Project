@@ -5,7 +5,18 @@ import { AnalyzeForm } from "@/components/analyze-form";
 import { listAnalyses } from "@/lib/analyses";
 import { AnalysisCards } from "@/components/analysis-cards";
 
-export default function Home() {
+/** A YouTube link passed in the address (?url=...), e.g. from the Project 4 publisher's "Analyse comments" button. */
+function youtubeLink(v: string | string[] | undefined) {
+  const s = typeof v === "string" ? v.trim().slice(0, 300) : "";
+  return /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(s) ? s : "";
+}
+
+async function PrefilledForm({ searchParams }: { searchParams: PageProps<"/">["searchParams"] }) {
+  const sp = await searchParams;
+  return <AnalyzeForm initialUrl={youtubeLink(sp.url)} />;
+}
+
+export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <div>
       <section className="max-w-3xl">
@@ -19,7 +30,9 @@ export default function Home() {
       </section>
 
       <div className="mt-8 rounded-2xl border border-line bg-surface p-5 shadow-[0_1px_2px_var(--ring)] sm:p-6">
-        <AnalyzeForm />
+        <Suspense fallback={<AnalyzeForm />}>
+          <PrefilledForm searchParams={searchParams} />
+        </Suspense>
         <p className="mt-3 text-xs text-muted">Up to 2,000 of the most relevant comments are analysed. This usually takes under a minute.</p>
       </div>
 

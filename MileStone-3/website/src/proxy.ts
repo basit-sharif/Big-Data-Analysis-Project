@@ -19,7 +19,7 @@ export default auth((req) => {
     return NextResponse.json({ error: "Please sign in first." }, { status: 401 });
   }
   const url = new URL("/signin", req.nextUrl.origin);
-  if (pathname !== "/") url.searchParams.set("callbackUrl", pathname + search);
+  if (pathname !== "/" || search) url.searchParams.set("callbackUrl", pathname + search); // keep ?url= links through sign-in
   return NextResponse.redirect(url);
 });
 

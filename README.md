@@ -46,6 +46,19 @@ Every analysis and comment is saved per user in **TiDB Cloud**, alongside the 10
 
 Folder: [`MileStone-3/`](MileStone-3/) · run the service (`MileStone-3/service`) and the website (`MileStone-3/website`); see its README.
 
+## Project 4: Sentify video publisher
+
+An **automated product-video publishing platform**:
+
+1. Users upload product photos from different angles.
+2. They upload finished promo videos made with any outside tool.
+3. They connect their **YouTube** channel with Google OAuth 2.0.
+4. They pick a date and time. A **Python scheduler** then uploads each video through the **YouTube Data API** with its title, description, tags, thumbnail and visibility.
+
+Files are stored in **Backblaze B2**, and records in **TiDB Cloud**. A dashboard tracks scheduled, pending, published and failed uploads, with the YouTube links.
+
+Folder: [`MileStone-4/`](MileStone-4/) · run the website (`MileStone-4/website`) and the scheduler (`MileStone-4/worker`); see its README.
+
 ## How to run
 
 Each milestone has its own `requirements.txt`. In that folder:

@@ -12,9 +12,9 @@ const STEPS: { stage: JobStatus["stage"]; label: string; detail: string }[] = [
 ];
 const ORDER = ["queued", "collect", "clean", "sentiment", "insights", "done"];
 
-export function AnalyzeForm() {
+export function AnalyzeForm({ initialUrl = "" }: { initialUrl?: string }) {
   const router = useRouter();
-  const [url, setUrl] = useState("");
+  const [url, setUrl] = useState(initialUrl);
   const [jobId, setJobId] = useState<string | null>(null);
   const [status, setStatus] = useState<JobStatus | null>(null);
   const [error, setError] = useState<string | null>(null);

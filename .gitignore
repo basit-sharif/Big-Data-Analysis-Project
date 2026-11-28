@@ -6,3 +6,6 @@ __pycache__/
 spark-warehouse/
 metastore_db/
 derby.log
+
+# Project 4: uploaded files in the local demo storage (Backblaze B2 replaces this when deployed)
+MileStone-4/storage/

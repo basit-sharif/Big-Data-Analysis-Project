@@ -1,0 +1,9 @@
+# Install once with: python3 -m pip install -r requirements.txt
+pymysql>=1.1
+certifi>=2024.0
+cryptography>=42.0
+requests>=2.31
+boto3>=1.34
+python-dotenv>=1.0
+fastapi>=0.115   # only for app.py (the hosted version)
+uvicorn>=0.30

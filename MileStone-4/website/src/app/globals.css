@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/* Dark mode follows the toggle (data-theme on <html>), or the system setting when no choice is saved. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- Design tokens: Google Material 3, light ---------- */
+:root {
+  color-scheme: light;
+  --page: #f8fafd;          /* Google page background */
+  --surface: #ffffff;       /* cards */
+  --surface-2: #f0f4f9;     /* tonal surface (chips, hover, inner panels) */
+  --ink: #1f1f1f;           /* on-surface */
+  --ink-2: #444746;         /* on-surface-variant */
+  --muted: #5f6368;         /* Google grey 700 */
+  --line: #e3e3e3;          /* outline-variant */
+  --axis: #c4c7c5;
+  --ring: rgba(60, 64, 67, 0.15);
+  --accent: #0b57d0;        /* Google primary blue */
+  --on-accent: #ffffff;
+  --accent-soft: #d3e3fd;   /* primary container */
+  --on-accent-soft: #041e49;
+  --good: #188038;          /* Google green 700 */
+  --bad: #c5221f;           /* Google red 700 */
+
+  /* post status: scheduled (blue), pending (amber), published (green), failed (red); dot, soft fill, text on the fill */
+  --st-scheduled: #1a73e8;
+  --st-scheduled-soft: #d3e3fd;
+  --st-scheduled-ink: #0842a0;
+  --st-pending: #e37400;
+  --st-pending-soft: #feefc3;
+  --st-pending-ink: #7a4100;
+  --st-published: #1e8e3e;
+  --st-published-soft: #c4eed0;
+  --st-published-ink: #0d652d;
+  --st-failed: #d93025;
+  --st-failed-soft: #fce8e6;
+  --st-failed-ink: #a50e0e;
+
+}
+
+/* ---------- Dark (Google's dark greys; own steps, not a flip) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #131314;
+    --surface: #1e1f20;
+    --surface-2: #282a2c;
+    --ink: #e3e3e3;
+    --ink-2: #c4c7c5;
+    --muted: #8e918f;
+    --line: #3c4043;
+    --axis: #5f6368;
+    --ring: rgba(0, 0, 0, 0.4);
+    --accent: #a8c7fa;
+    --on-accent: #062e6f;
+    --accent-soft: #004a77;
+    --on-accent-soft: #d3e3fd;
+    --good: #81c995;
+    --bad: #f28b82;
+
+    --st-scheduled: #8ab4f8;
+    --st-scheduled-soft: #0b3a7a;
+    --st-scheduled-ink: #d3e3fd;
+    --st-pending: #fdd663;
+    --st-pending-soft: #4a3500;
+    --st-pending-ink: #fde293;
+    --st-published: #81c995;
+    --st-published-soft: #0f3d1f;
+    --st-published-ink: #ceead6;
+    --st-failed: #f28b82;
+    --st-failed-soft: #5c1512;
+    --st-failed-ink: #fad2cf;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #131314;
+  --surface: #1e1f20;
+  --surface-2: #282a2c;
+  --ink: #e3e3e3;
+  --ink-2: #c4c7c5;
+  --muted: #8e918f;
+  --line: #3c4043;
+  --axis: #5f6368;
+  --ring: rgba(0, 0, 0, 0.4);
+  --accent: #a8c7fa;
+  --on-accent: #062e6f;
+  --accent-soft: #004a77;
+  --on-accent-soft: #d3e3fd;
+  --good: #81c995;
+  --bad: #f28b82;
+  --st-scheduled: #8ab4f8;
+  --st-scheduled-soft: #0b3a7a;
+  --st-scheduled-ink: #d3e3fd;
+  --st-pending: #fdd663;
+  --st-pending-soft: #4a3500;
+  --st-pending-ink: #fde293;
+  --st-published: #81c995;
+  --st-published-soft: #0f3d1f;
+  --st-published-ink: #ceead6;
+  --st-failed: #f28b82;
+  --st-failed-soft: #5c1512;
+  --st-failed-ink: #fad2cf;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-on-accent-soft: var(--on-accent-soft);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-google-sans), "Google Sans", Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-google-sans-code), ui-monospace, monospace;
+}
+
+html {
+  background: var(--page);
+}
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--accent);
+}

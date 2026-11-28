@@ -59,40 +59,47 @@ export function NavFallback() {
   );
 }
 
-type Theme = "system" | "light" | "dark";
+type Mode = "light" | "dark";
 
 // The theme lives on <html data-theme>, set before paint by the script in layout.tsx.
+// With no saved choice, the page follows the computer's setting.
 const themeListeners = new Set<() => void>();
 function subscribeTheme(cb: () => void) {
   themeListeners.add(cb);
-  return () => themeListeners.delete(cb);
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  media.addEventListener("change", cb); // the computer switched light/dark while the page is open
+  return () => {
+    themeListeners.delete(cb);
+    media.removeEventListener("change", cb);
+  };
 }
-function readTheme(): Theme {
+/** The mode the page is showing right now: the saved choice, or else the computer's setting. */
+function readMode(): Mode {
   const t = document.documentElement.getAttribute("data-theme");
-  return t === "light" || t === "dark" ? t : "system";
+  if (t === "light" || t === "dark") return t;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
+/** One click = switch between light and dark (and remember it). */
 function ThemeToggle() {
-  const theme = useSyncExternalStore(subscribeTheme, readTheme, () => "system" as Theme);
-  function choose(t: Theme) {
+  const mode = useSyncExternalStore(subscribeTheme, readMode, () => "light" as Mode);
+  const next: Mode = mode === "dark" ? "light" : "dark";
+  function toggle() {
     try {
-      if (t === "system") localStorage.removeItem("theme");
-      else localStorage.setItem("theme", t);
+      localStorage.setItem("theme", next);
     } catch {}
-    if (t === "system") document.documentElement.removeAttribute("data-theme");
-    else document.documentElement.setAttribute("data-theme", t);
+    document.documentElement.setAttribute("data-theme", next);
     themeListeners.forEach((l) => l());
   }
-  const next: Record<Theme, Theme> = { system: "light", light: "dark", dark: "system" };
-  const icon = { system: "◐", light: "☀", dark: "☾" }[theme];
   return (
     <button
-      onClick={() => choose(next[theme])}
+      onClick={toggle}
       className="shrink-0 rounded-full border border-line px-2.5 py-1.5 text-sm text-ink-2 hover:text-ink"
-      aria-label={`Theme: ${theme}. Click to change.`}
-      title={`Theme: ${theme}`}
+      aria-label={`Switch to ${next} mode`}
+      title={`Switch to ${next} mode`}
+      suppressHydrationWarning
     >
-      <span aria-hidden>{icon}</span>
+      <span aria-hidden>{mode === "dark" ? "☾" : "☀"}</span>
     </button>
   );
 }
