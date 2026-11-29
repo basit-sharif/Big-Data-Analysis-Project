@@ -12,7 +12,7 @@
 
 As the project brief says, Sentify doesn't generate videos itself.
 
-**Link to Milestone 3.** This site is live at [sentify-ai.vercel.app](https://sentify-ai.vercel.app); the analyser is a separate site.
+**Link to Milestone 3.** This site is live at [sentify-studio.vercel.app](https://sentify-studio.vercel.app); the analyser is a separate site.
 - The header has **Analyse a video ↗**, which opens Sentify Analysis (Milestone 3, [sentify-analysis.vercel.app](https://sentify-analysis.vercel.app)).
 - Every published video has **Analyse comments ↗**, which opens the analyser with that video's link already filled in (`/?url=…`). You then click Analyse there to get AI comment sentiment, topics, viewer requests and a promotion plan.
 
@@ -105,7 +105,7 @@ S3_SECRET_ACCESS_KEY=<applicationKey>
   b2 bucket update --cors-rules '[{"corsRuleName":"sentifyUploads","allowedOrigins":["http://localhost:3000"],"allowedHeaders":["content-type","range"],"allowedOperations":["s3_put","s3_get","s3_head"],"exposeHeaders":["ETag","Content-Length","Content-Range"],"maxAgeSeconds":3600}]' Sentify allPrivate
   ```
 
-For the live site, the rule must also allow **`https://sentify-ai.vercel.app`**. Run the command again with both addresses: `"allowedOrigins":["http://localhost:3000","https://sentify-ai.vercel.app"]`.
+For the live site, the rule must also allow **`https://sentify-studio.vercel.app`**. Run the command again with both addresses: `"allowedOrigins":["http://localhost:3000","https://sentify-studio.vercel.app"]`.
 
 **Notes:**
 - **Use a bucket-only key.** The key in `.env` now works on the whole account. A safer key: **Application Keys → Add a New Application Key**, allow access to bucket `Sentify` only, with read and write access.
@@ -122,8 +122,8 @@ Sentify reuses Milestone 3's Google OAuth client. In the [Google Cloud console](
 3. **Audience:** while the app is in *Testing*, add every Google account that will connect a channel as a **test user**.
 4. **Clients → your web client → Authorized redirect URIs**, add:
    - `http://localhost:3000/api/youtube/callback`
-   - for the live site: `https://sentify-ai.vercel.app/api/youtube/callback` and `https://sentify-ai.vercel.app/api/auth/callback/google`
-   - also add `https://sentify-ai.vercel.app` under **Authorized JavaScript origins**
+   - for the live site: `https://sentify-studio.vercel.app/api/youtube/callback` and `https://sentify-studio.vercel.app/api/auth/callback/google`
+   - also add `https://sentify-studio.vercel.app` under **Authorized JavaScript origins**
 5. Restart the website. **Channel → Connect YouTube** now works.
 
 **YouTube limits to know before a demo:**
@@ -142,7 +142,7 @@ Sentify reuses Milestone 3's Google OAuth client. In the [Google Cloud console](
 | Files | Backblaze B2 (10 GB) | Free tier |
 | Scheduler | **Render** free web service, woken every minute by **cron-job.org**, or **GitHub Actions** | Free |
 
-**The website on Vercel** (live at **https://sentify-ai.vercel.app**):
+**The website on Vercel** (live at **https://sentify-studio.vercel.app**):
 1. Import the GitHub repo and set **Root Directory** to `MileStone-4/website`.
 2. Add the variables from `.env`, including the `S3_` ones. The local storage folder doesn't work on Vercel.
 3. Add the two production redirect URIs from the YouTube section.
