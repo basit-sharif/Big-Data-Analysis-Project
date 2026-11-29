@@ -59,6 +59,7 @@ export function PostForm({
   const [thumbBusy, setThumbBusy] = useState(false);
   const [thumbError, setThumbError] = useState<string | null>(null);
   const [mode, setMode] = useState<"later" | "now">("later");
+  const [privacy, setPrivacy] = useState(defaults.privacy);
   const fileInput = useRef<HTMLInputElement>(null);
 
   // The time field needs the browser's time zone, so it is filled in only in the browser
@@ -172,7 +173,7 @@ export function PostForm({
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {PRIVACY.map((p) => (
             <label key={p.id} className="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-surface p-3.5 has-checked:border-accent has-checked:bg-accent-soft">
-              <input type="radio" name="privacy" value={p.id} defaultChecked={defaults.privacy === p.id} className="mt-1" />
+              <input type="radio" name="privacy" value={p.id} checked={privacy === p.id} onChange={() => setPrivacy(p.id)} className="mt-1" />
               <span>
                 <span className="block text-sm font-medium text-ink">{p.label}</span>
                 <span className="block text-xs text-ink-2">{p.note}</span>
@@ -206,9 +207,14 @@ export function PostForm({
               <div className={`${INPUT} h-[42px]`} />
             )}
             <p className="mt-1 text-xs text-muted">Your time zone{zone ? `: ${zone}` : ""}</p>
+            <p className="mt-3 text-sm leading-6 text-ink-2">
+              {privacy === "public"
+                ? "Sentify uploads it to YouTube straight away as private, and YouTube itself makes it public at exactly this time."
+                : "YouTube can only schedule public videos, so unlisted and private ones are uploaded at this time (allow a few minutes)."}
+            </p>
           </div>
         )}
-        {mode === "now" && <p className="mt-3 text-sm text-ink-2">The scheduler picks it up within about a minute.</p>}
+        {mode === "now" && <p className="mt-3 text-sm text-ink-2">The scheduler uploads it on its next check, usually within a few minutes.</p>}
       </fieldset>
 
       {state?.error && <p role="alert" className="rounded-xl bg-[var(--st-failed-soft)] px-4 py-3 text-sm text-[var(--st-failed-ink)]">{state.error}</p>}

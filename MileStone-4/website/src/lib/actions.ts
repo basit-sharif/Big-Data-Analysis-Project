@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { currentUser } from "@/auth";
 import { CATEGORIES, PRIVACY } from "./constants";
+import { YOUTUBE_SCHEDULING_MIN_MS } from "./data";
 import { execute, newId, query, toDbTime } from "./db";
 import { decrypt } from "./secrets";
 import { keyPrefix, LIMITS, newKey, remove, safeKey, sizeOf, uploadUrl, type UploadKind } from "./storage";
@@ -238,6 +239,10 @@ export async function savePost(postId: string | null, _: FormState, fd: FormData
   if (when.getTime() < nowMs - 2 * 60_000) return { error: "That time has already passed. Pick a time in the future, or choose “Publish now”." };
   if (when.getTime() > nowMs + 366 * 86_400_000) return { error: "Pick a time within the next year." };
   const scheduledAt = toDbTime(new Date(Math.max(when.getTime(), nowMs)));
+  // Public posts for later: upload now as private and let YouTube release them at the exact time.
+  // YouTube can only schedule private -> public, so unlisted and private posts are uploaded at their time.
+  const youtubeSchedules = privacy === "public" && when.getTime() - nowMs > YOUTUBE_SCHEDULING_MIN_MS;
+  const nextAttempt = youtubeSchedules ? toDbTime(new Date(nowMs)) : scheduledAt;
 
   // Thumbnail: none, one of the product's photos, or a separately uploaded image
   let thumb: string | null = null;
@@ -267,25 +272,31 @@ export async function savePost(postId: string | null, _: FormState, fd: FormData
     const old = await query<{ status: string; thumbnail_key: string | null }>("SELECT status, thumbnail_key FROM posts WHERE id = ? AND owner = ?", [postId, me]);
     if (!old.length) return { error: "Post not found." };
     if (old[0].status === "pending") return { error: "This video is being uploaded right now, so it can't be changed." };
-    if (old[0].status === "published") return { error: "This video is already on YouTube. Change it in YouTube Studio." };
+    if (old[0].status === "published" || old[0].status === "uploaded") {
+      return { error: "This video is already on YouTube. Change it in YouTube Studio." };
+    }
     // Reset to a fresh schedule; a failed post gets another set of tries
     await execute(
       `UPDATE posts SET title = ?, description = ?, tags = ?, privacy = ?, category_id = ?, made_for_kids = ?, thumbnail_key = ?,
          scheduled_at = ?, next_attempt_at = ?, status = 'scheduled', attempts = 0, last_error = NULL, locked_at = NULL, updated_at = ?
        WHERE id = ? AND owner = ? AND status IN ('scheduled', 'failed')`,
-      [...values, scheduledAt, now(), postId, me],
+      [...values, nextAttempt, now(), postId, me],
     );
     if (old[0].thumbnail_key && old[0].thumbnail_key !== thumb && old[0].thumbnail_key.includes("/thumbnails/")) await remove(old[0].thumbnail_key);
-    await logEvent(postId, "info", `Schedule edited: publish at ${scheduledAt} UTC as ${privacy}.`);
+    await logEvent(postId, "info", `Schedule edited: publish at ${scheduledAt} UTC as ${privacy}${youtubeSchedules ? " (uploaded early; YouTube makes it public at that time)" : ""}.`);
   } else {
     id = newId();
     await execute(
       `INSERT INTO posts (id, owner, video_id, title, description, tags, privacy, category_id, made_for_kids, thumbnail_key,
          scheduled_at, next_attempt_at, status, attempts, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'scheduled', 0, ?, ?)`,
-      [id, me, videoId, ...values, scheduledAt, now(), now()],
+      [id, me, videoId, ...values, nextAttempt, now(), now()],
     );
-    await logEvent(id, "info", `Scheduled: publish at ${scheduledAt} UTC as ${privacy}${account[0].is_demo ? " (demo channel)" : ""}.`);
+    await logEvent(
+      id,
+      "info",
+      `Scheduled: publish at ${scheduledAt} UTC as ${privacy}${youtubeSchedules ? " (uploaded early; YouTube makes it public at that time)" : ""}${account[0].is_demo ? " (demo channel)" : ""}.`,
+    );
   }
   refresh();
   redirect(`/posts/${id}`);

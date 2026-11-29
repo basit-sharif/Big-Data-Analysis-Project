@@ -13,6 +13,12 @@ Each check:
        never upload the same post
     4. uploads it: reads the video from storage, sends it to YouTube, sets the thumbnail, then
        marks it published with the YouTube link, or schedules a retry / marks it failed
+
+YouTube scheduling: a PUBLIC post for later is due straight away (the website sets next_attempt_at
+to now). It is uploaded as private with publishAt = the chosen time, and YouTube itself makes it
+public at that exact minute (status "uploaded"). So the scheduler only has to run now and then,
+not at the exact time. Unlisted and private posts are uploaded at their time (YouTube can only
+schedule private -> public).
 """
 from __future__ import annotations
 
@@ -93,7 +99,8 @@ def load(conn, post_id: str) -> dict:
         cur.execute(
             """SELECT s.*, v.storage_key AS video_key, v.content_type AS video_type, v.size_bytes AS video_size, v.name AS video_name,
                       a.channel_id, a.channel_title AS account_channel, a.refresh_token_enc, a.is_demo AS account_demo,
-                      (a.owner IS NOT NULL) AS has_account
+                      (a.owner IS NOT NULL) AS has_account,
+                      (s.scheduled_at > UTC_TIMESTAMP() + INTERVAL 2 MINUTE) AS release_ok
                FROM posts s
                JOIN videos v ON v.id = s.video_id
                LEFT JOIN youtube_accounts a ON a.owner = s.owner
@@ -108,7 +115,10 @@ def publish(conn, post: dict) -> None:
     if not post["has_account"]:
         raise PublishError("No YouTube channel is connected. Connect one on the Channel page, then retry.")
     channel = post["account_channel"]
-    event(conn, post["id"], "info", f"Attempt {post['attempts']}: uploading “{post['video_name']}” to {channel}.")
+    # A public post whose time is still a few minutes away: let YouTube release it at the exact time
+    release = post["privacy"] == "public" and bool(post["release_ok"])
+    event(conn, post["id"], "info", f"Attempt {post['attempts']}: uploading “{post['video_name']}” to {channel}"
+          + (" (YouTube will publish it at the scheduled time)." if release else "."))
 
     if post["account_demo"]:
         # Demo channel: do every step except talking to YouTube
@@ -122,7 +132,7 @@ def publish(conn, post: dict) -> None:
             storage.read_all(post["thumbnail_key"])
         time.sleep(1.5)
         vid = "demo-" + db.new_id()[:11]
-        finish(conn, post, vid, None, channel, demo=True)
+        finish(conn, post, vid, None, channel, demo=True, release=release)
         event(conn, post["id"], "info", f"Demo upload finished: read {size / 1e6:.1f} MB from storage. Nothing was sent to YouTube.")
         return
 
@@ -139,17 +149,27 @@ def publish(conn, post: dict) -> None:
             last[0] = time.time()
             log(f"  {post['id']}: {done / 1e6:.1f} / {total / 1e6:.1f} MB")
 
+    if release:
+        # YouTube publishes it at this exact time; until then it is private
+        metadata["status"]["privacyStatus"] = "private"
+        metadata["status"]["publishAt"] = post["scheduled_at"].strftime("%Y-%m-%dT%H:%M:%SZ")
+
     with storage.open_file(post["video_key"]) as (f, size):
         result = youtube.upload_video(token, f, size, post["video_type"], metadata, progress)
     vid = result.get("id")
     if not vid:
         raise PublishError("YouTube finished the upload but returned no video ID.", retry_in=300)
     url = f"https://www.youtube.com/watch?v={vid}"
-    finish(conn, post, vid, url, channel, demo=False)
-    event(conn, post["id"], "info", f"Uploaded to YouTube: {url}")
+    finish(conn, post, vid, url, channel, demo=False, release=release)
+    if release:
+        event(conn, post["id"], "info", f"Uploaded to YouTube: {url}. It stays private until {post['scheduled_at']:%Y-%m-%d %H:%M} UTC, "
+              "when YouTube itself makes it public.")
+    else:
+        event(conn, post["id"], "info", f"Uploaded to YouTube: {url}")
 
     actual = (result.get("status") or {}).get("privacyStatus")
-    if actual and actual != post["privacy"]:
+    expected = "private" if release else post["privacy"]
+    if actual and actual != expected:
         event(conn, post["id"], "warn",
               f"YouTube set the video to {actual}, not {post['privacy']}. YouTube keeps API uploads private until the Google Cloud project passes its API audit.")
 
@@ -164,13 +184,15 @@ def publish(conn, post: dict) -> None:
                   "Custom thumbnails need a verified YouTube channel (youtube.com/verify).")
 
 
-def finish(conn, post: dict, video_id: str, url: str | None, channel: str, demo: bool) -> None:
+def finish(conn, post: dict, video_id: str, url: str | None, channel: str, demo: bool, release: bool = False) -> None:
+    """Mark the post done. With YouTube scheduling it is "uploaded" and goes live at scheduled_at."""
     with conn.cursor() as cur:
         cur.execute(
-            """UPDATE posts SET status = 'published', youtube_video_id = %s, youtube_url = %s, channel_title = %s, is_demo = %s,
-                 published_at = UTC_TIMESTAMP(), locked_at = NULL, last_error = NULL, updated_at = UTC_TIMESTAMP()
+            f"""UPDATE posts SET status = %s, youtube_video_id = %s, youtube_url = %s, channel_title = %s, is_demo = %s,
+                 published_at = {'scheduled_at' if release else 'UTC_TIMESTAMP()'}, locked_at = NULL, last_error = NULL,
+                 updated_at = UTC_TIMESTAMP()
                WHERE id = %s""",
-            (video_id, url, channel, 1 if demo else 0, post["id"]),
+            ("uploaded" if release else "published", video_id, url, channel, 1 if demo else 0, post["id"]),
         )
 
 

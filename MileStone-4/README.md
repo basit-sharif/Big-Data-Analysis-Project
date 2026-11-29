@@ -6,7 +6,9 @@
 2. **Videos:** make a promo video from those photos with any outside tool (CapCut, Canva, an AI video generator…), then upload the finished file.
 3. **Channel:** connect your YouTube channel with Google OAuth 2.0.
 4. **Schedule:** set the title, description, tags, thumbnail, visibility and a date and time.
-5. **Done:** a background **scheduler** uploads the video to YouTube at that time, with nobody online, and the dashboard shows the status and the YouTube link.
+5. **Done:** a background **scheduler** uploads the video to YouTube, with nobody online, and the dashboard shows the status and the YouTube link.
+   - **Public videos use YouTube's own scheduling.** The scheduler uploads them as soon as they're scheduled, as private with `publishAt`, and **YouTube makes them public at the exact minute**. So the scheduler doesn't have to be running at that moment: a free job that runs every few minutes is enough.
+   - **Unlisted and private videos** are uploaded at their chosen time, because YouTube can only schedule private → public.
 
 As the project brief says, Sentify doesn't generate videos itself.
 
@@ -36,7 +38,7 @@ Python scheduler (MileStone-4/worker) ── every 30 s: find due posts in TiDB
 
 | Status | Meaning |
 |---|---|
-| **Scheduled** | Waiting for its time. |
+| **Scheduled** | Waiting for its time. This includes public videos already uploaded and waiting for YouTube to release them. |
 | **Pending** | Due, uploading now, or waiting to retry. |
 | **Published** | Live on YouTube, with its link. |
 | **Failed** | Gave up, with the reason. You can edit it or press *Retry*. |
@@ -128,7 +130,8 @@ Sentify reuses Milestone 3's Google OAuth client. In the [Google Cloud console](
 - **Videos stay private.** YouTube locks videos uploaded through the API by an *unaudited* Google Cloud project to **private**, whatever visibility you choose. Sentify still uploads them, and the Activity log notes it. You need YouTube's [API audit](https://support.google.com/youtube/contact/yt_api_form) for public uploads.
 - **Daily quota.** The default is 10,000 units a day, and one upload costs about 1,600, so roughly **6 uploads a day**. Over the quota, posts wait and retry.
 - **Access expires weekly.** While the OAuth app is in *Testing*, Google expires its YouTube access after **7 days**. Uploads then fail with "Reconnect YouTube"; reconnect and press *Retry*.
-- **Custom thumbnails** only work on [verified channels](https://www.youtube.com/verify). Otherwise the video still publishes and a warning is logged.
+- **Custom thumbnails** only work on [verified channels](https://www.youtube.com/verify).
+- **Changing a time after upload.** Once a public video is uploaded and waiting for YouTube, change its time in YouTube Studio: Sentify only has permission to upload, not to edit. Otherwise the video still publishes and a warning is logged.
 
 ## Deploy for free
 
@@ -152,34 +155,7 @@ Sentify reuses Milestone 3's Google OAuth client. In the [Google Cloud console](
    - `WORKER_TOKEN`, a long random string.
 3. A free Render service sleeps after about 15 minutes without traffic. So create a free job at [cron-job.org](https://cron-job.org) that runs **every minute** and opens `https://YOUR-WORKER.onrender.com/tick?token=YOUR_WORKER_TOKEN`. Each call wakes the service and publishes whatever is due. While it's awake, it also checks on its own every 30 seconds.
 
-**The scheduler, option B: GitHub Actions.** There's no server at all, but it's less punctual: GitHub runs scheduled jobs at most every 5 minutes, and often later at busy times. Add the same values as repository **secrets**, and save this as `.github/workflows/publish.yml`:
-```yaml
-name: Publish due videos
-on:
-  schedule: [{ cron: "*/5 * * * *" }]
-  workflow_dispatch:
-jobs:
-  publish:
-    runs-on: ubuntu-latest
-    defaults: { run: { working-directory: MileStone-4/worker } }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install -r requirements.txt
-      - run: python worker.py once
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          TOKEN_KEY: ${{ secrets.TOKEN_KEY }}
-          AUTH_GOOGLE_ID: ${{ secrets.AUTH_GOOGLE_ID }}
-          AUTH_GOOGLE_SECRET: ${{ secrets.AUTH_GOOGLE_SECRET }}
-          S3_ENDPOINT: ${{ secrets.S3_ENDPOINT }}
-          S3_REGION: ${{ secrets.S3_REGION }}
-          S3_BUCKET: ${{ secrets.S3_BUCKET }}
-          S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
-          S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
-          WORKER_NAME: github-actions
-```
+**The scheduler, option B: GitHub Actions (what we use: no card needed).** There's no server at all. GitHub runs scheduled jobs at most every 5 minutes, and often later at busy times, which is fine because YouTube itself releases public videos at the exact time; only unlisted and private posts can go out a few minutes late. The workflow is `.github/workflows/sentify-scheduler.yml` at the repo root. It runs `python worker.py once` every 5 minutes, and **Actions → Sentify scheduler → Run workflow** runs it straight away. Add the values from `worker/render.env` as repository secrets (**Settings → Secrets and variables → Actions**): `DATABASE_URL`, `TOKEN_KEY`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`. With the GitHub CLI, one command does it: `gh secret set -f MileStone-4/worker/render.env`.
 
 Free plans change often, so check each provider's pricing page before relying on it.
 

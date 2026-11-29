@@ -1,0 +1,48 @@
+# Sentify (Milestone 4) scheduler on GitHub Actions: publishes due videos to YouTube.
+# Runs `python worker.py once` every 5 minutes. GitHub may start scheduled runs late when it is busy,
+# so a video goes out roughly 5-15 minutes after its time. "Run workflow" on the Actions tab runs it now.
+# Settings come from repository secrets (Settings > Secrets and variables > Actions), the same values as
+# MileStone-4/worker/render.env.
+name: Sentify scheduler
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+# Never run two checks at once; a run that is still uploading finishes first
+concurrency:
+  group: sentify-scheduler
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: MileStone-4/worker
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: MileStone-4/worker
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: MileStone-4/worker/requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Publish due videos
+        run: python worker.py once
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          TOKEN_KEY: ${{ secrets.TOKEN_KEY }}
+          AUTH_GOOGLE_ID: ${{ secrets.AUTH_GOOGLE_ID }}
+          AUTH_GOOGLE_SECRET: ${{ secrets.AUTH_GOOGLE_SECRET }}
+          STORAGE_DRIVER: s3
+          S3_ENDPOINT: ${{ secrets.S3_ENDPOINT }}
+          S3_REGION: ${{ secrets.S3_REGION }}
+          S3_BUCKET: ${{ secrets.S3_BUCKET }}
+          S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+          S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+          WORKER_NAME: github-actions

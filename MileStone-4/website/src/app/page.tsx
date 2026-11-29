@@ -9,8 +9,11 @@ import { bytes, nowMs, plural, relative } from "@/lib/format";
 import { ANALYSER_URL } from "@/lib/constants";
 import { STORAGE_LABEL } from "@/lib/storage";
 
-/** The scheduler counts as online if it checked in during the last few minutes. */
-const ONLINE_WINDOW_MS = 5 * 60_000;
+/**
+ * The scheduler counts as online if it checked in recently. A continuous one checks every 30 s;
+ * one run by a scheduled job (GitHub Actions, every 5 min but often late) gets a longer window.
+ */
+const ONLINE_WINDOW_MS: Record<string, number> = { loop: 5 * 60_000, tick: 5 * 60_000, once: 20 * 60_000 };
 
 export default async function Dashboard() {
   const user = await currentUser();
@@ -26,7 +29,7 @@ export default async function Dashboard() {
   const published = of("published").sort((a, b) => (b.published_at ?? "").localeCompare(a.published_at ?? "")).slice(0, 6);
   const failed = of("failed");
 
-  const online = beat ? now - new Date(beat.last_seen).getTime() < ONLINE_WINDOW_MS : false;
+  const online = beat ? now - new Date(beat.last_seen).getTime() < (ONLINE_WINDOW_MS[beat.mode] ?? 5 * 60_000) : false;
   // Refresh live while anything is about to happen (due within 10 minutes, or uploading)
   const busy = withStatus.some((x) => x.s === "pending" || (x.s === "scheduled" && new Date(x.p.next_attempt_at).getTime() - now < 10 * 60_000));
   const firstName = user.name?.split(" ")[0];
@@ -102,7 +105,7 @@ export default async function Dashboard() {
           </p>
           <p className="mt-1 text-xs leading-5 text-muted">
             {beat ? (
-              <>Last check <LocalTime iso={beat.last_seen} mode="relative" /> · {beat.mode === "loop" ? "running continuously" : beat.mode === "tick" ? "woken by a cron ping" : "run once by a cron job"}</>
+              <>Last check <LocalTime iso={beat.last_seen} mode="relative" /> · {beat.mode === "loop" ? "running continuously" : beat.mode === "tick" ? "woken by a cron ping" : "checks every few minutes (GitHub Actions)"}</>
             ) : (
               "Has never run. Start it with python3 worker.py"
             )}

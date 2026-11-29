@@ -23,8 +23,9 @@ export default async function PostsPage({ searchParams }: PageProps<"/posts">) {
   const rows = posts.map((p) => ({ p, s: displayStatus(p, now) }));
   const shown = rows.filter((r) => tab === "all" || r.s === tab).map((r) => r.p);
   // Upcoming first (soonest at the top), then the past (newest at the top)
-  const future = shown.filter((p) => p.status === "scheduled" || p.status === "pending").sort((a, b) => a.scheduled_at.localeCompare(b.scheduled_at));
-  const past = shown.filter((p) => p.status === "published" || p.status === "failed").sort((a, b) => b.scheduled_at.localeCompare(a.scheduled_at));
+  const later = (p: (typeof posts)[number]) => ["scheduled", "pending"].includes(displayStatus(p, now));
+  const future = shown.filter(later).sort((a, b) => a.scheduled_at.localeCompare(b.scheduled_at));
+  const past = shown.filter((p) => !later(p)).sort((a, b) => b.scheduled_at.localeCompare(a.scheduled_at));
   const busy = rows.some((r) => r.s === "pending" || (r.s === "scheduled" && new Date(r.p.next_attempt_at).getTime() - now < 10 * 60_000));
 
   return (

@@ -58,7 +58,8 @@ export type Post = {
   thumbnail_key: string | null;
   scheduled_at: string;
   next_attempt_at: string;
-  status: "scheduled" | "pending" | "published" | "failed";
+  // uploaded = on YouTube as private, waiting for YouTube to make it public at scheduled_at (YouTube scheduling)
+  status: "scheduled" | "pending" | "uploaded" | "published" | "failed";
   attempts: number;
   last_error: string | null;
   youtube_video_id: string | null;
@@ -92,11 +93,17 @@ const fixTimes = <T extends Record<string, unknown>>(row: T, keys: (keyof T)[]):
 /**
  * The status the user sees. "Pending" covers a post the worker is uploading right now,
  * one whose time has come but the worker hasn't picked it up yet, and one waiting to retry.
+ * A post already on YouTube and waiting for YouTube to release it counts as Scheduled until its time.
  */
-export function displayStatus(p: Pick<Post, "status" | "attempts" | "next_attempt_at">, now = Date.now()): PostStatus {
+export function displayStatus(p: Pick<Post, "status" | "attempts" | "scheduled_at">, now = Date.now()): PostStatus {
+  const due = new Date(p.scheduled_at).getTime() <= now;
+  if (p.status === "uploaded") return due ? "published" : "scheduled";
   if (p.status !== "scheduled") return p.status;
-  return p.attempts > 0 || new Date(p.next_attempt_at).getTime() <= now ? "pending" : "scheduled";
+  return p.attempts > 0 || due ? "pending" : "scheduled";
 }
+
+/** Public posts are uploaded early and released by YouTube itself, if the time is at least this far away. */
+export const YOUTUBE_SCHEDULING_MIN_MS = 2 * 60_000;
 
 export async function getAccount(owner: string): Promise<Account | null> {
   const rows = await query<Account>(
@@ -134,7 +141,7 @@ export async function listImages(owner: string, productId: string): Promise<Prod
 const VIDEO_COLS = `
   v.id, v.product_id, p.name AS product_name, v.name, v.storage_key, v.file_name, v.content_type, v.size_bytes, v.created_at,
   (SELECT COUNT(*) FROM posts s WHERE s.video_id = v.id) AS post_count,
-  (SELECT COUNT(*) FROM posts s WHERE s.video_id = v.id AND s.status = 'published') AS published_count`;
+  (SELECT COUNT(*) FROM posts s WHERE s.video_id = v.id AND (s.status = 'published' OR (s.status = 'uploaded' AND s.scheduled_at <= UTC_TIMESTAMP()))) AS published_count`;
 
 export async function listVideos(owner: string, productId?: string): Promise<Video[]> {
   const rows = await query<Video>(

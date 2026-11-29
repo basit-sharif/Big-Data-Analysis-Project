@@ -21,11 +21,11 @@ export default async function EditPostPage({ params }: PageProps<"/posts/[id]/ed
     post.product_id ? listImages(user.email, post.product_id) : [],
   ]);
 
-  if (post.status === "pending" || post.status === "published") {
+  if (post.status === "pending" || post.status === "published" || post.status === "uploaded") {
     return (
       <>
         <PageHeader title="Edit post" />
-        <Notice>{post.status === "pending" ? "This video is being uploaded right now, so it can't be changed." : "This video is already on YouTube. Change it in YouTube Studio."}</Notice>
+        <Notice>{post.status === "pending" ? "This video is being uploaded right now, so it can't be changed." : post.status === "uploaded" ? "This video is already on YouTube, and YouTube will publish it at the scheduled time. To change the time or details, use YouTube Studio." : "This video is already on YouTube. Change it in YouTube Studio."}</Notice>
       </>
     );
   }

@@ -31,7 +31,7 @@ export async function PostList({ posts, empty, showVideo = true }: { posts: Post
                 {p.title}
               </Link>
               <p className="mt-0.5 text-sm text-ink-2 sm:truncate">
-                {status === "published" ? "Published " : status === "failed" ? "Was due " : "Publishes "}
+                {status === "published" ? "Published " : status === "failed" ? "Was due " : p.status === "uploaded" ? "On YouTube, goes live " : "Publishes "}
                 <LocalTime iso={when} />
                 {showVideo && <span className="text-muted"> · {p.product_name ? `${p.product_name} · ` : ""}{p.video_name}</span>}
               </p>
@@ -44,7 +44,7 @@ export async function PostList({ posts, empty, showVideo = true }: { posts: Post
                   Watch on YouTube ↗
                 </a>
               )}
-              {p.youtube_url && (
+              {p.youtube_url && status === "published" && (
                 <a href={analyseLink(p.youtube_url)} target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-accent hover:underline">
                   Analyse comments ↗
                 </a>

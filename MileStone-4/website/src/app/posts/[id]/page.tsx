@@ -34,7 +34,7 @@ export default async function PostPage({ params }: PageProps<"/posts/[id]">) {
         actions={
           <>
             {post.youtube_url && <a href={post.youtube_url} target="_blank" rel="noopener noreferrer" className={BTN_PRIMARY}>Watch on YouTube ↗</a>}
-            {post.youtube_url && <a href={analyseLink(post.youtube_url)} target="_blank" rel="noopener noreferrer" className={BTN_SECONDARY}>Analyse comments ↗</a>}
+            {post.youtube_url && status === "published" && <a href={analyseLink(post.youtube_url)} target="_blank" rel="noopener noreferrer" className={BTN_SECONDARY}>Analyse comments ↗</a>}
             {editable && <Link href={`/posts/${id}/edit`} className={BTN_SECONDARY}>Edit</Link>}
             {post.status === "scheduled" && status === "scheduled" && (
               <ActionButton action={publishNow.bind(null, id)} confirm="Publish this video now instead of at the scheduled time?" className={BTN_SECONDARY} pendingText="Moving…">
@@ -47,11 +47,15 @@ export default async function PostPage({ params }: PageProps<"/posts/[id]">) {
             {post.status !== "pending" && (
               <ActionButton
                 action={deletePost.bind(null, id)}
-                confirm={post.status === "published" ? "Remove this post from Sentify? The video stays on YouTube." : "Cancel and delete this scheduled post?"}
+                confirm={
+                  post.status === "published" ? "Remove this post from Sentify? The video stays on YouTube."
+                  : post.status === "uploaded" ? "Remove this post from Sentify? The video is already on YouTube and will still go live at its time unless you change it in YouTube Studio."
+                  : "Cancel and delete this scheduled post?"
+                }
                 className={BTN_DANGER}
                 pendingText="Deleting…"
               >
-                {post.status === "published" ? "Remove from list" : "Delete"}
+                {post.status === "published" || post.status === "uploaded" ? "Remove from list" : "Delete"}
               </ActionButton>
             )}
           </>
@@ -64,7 +68,8 @@ export default async function PostPage({ params }: PageProps<"/posts/[id]">) {
             <StatusBadge status={status} />
             <span className="text-sm text-ink-2">
               {status === "published" && post.published_at && <>Published <LocalTime iso={post.published_at} mode="both" /></>}
-              {status === "scheduled" && <>Publishes <LocalTime iso={post.scheduled_at} mode="both" /></>}
+              {status === "scheduled" && post.status === "uploaded" && <>On YouTube already. YouTube makes it public <LocalTime iso={post.scheduled_at} mode="both" /></>}
+              {status === "scheduled" && post.status !== "uploaded" && <>Publishes <LocalTime iso={post.scheduled_at} mode="both" /></>}
               {status === "pending" && (post.status === "pending" ? "Uploading to YouTube now…" : post.attempts > 0 ? <>Retrying <LocalTime iso={post.next_attempt_at} mode="relative" /> (attempt {post.attempts + 1})</> : "Due now, waiting for the scheduler…")}
               {status === "failed" && <>Failed after {post.attempts} attempt{post.attempts === 1 ? "" : "s"}</>}
             </span>
@@ -79,7 +84,7 @@ export default async function PostPage({ params }: PageProps<"/posts/[id]">) {
               {post.is_demo === 1 && <> · simulated, not on YouTube</>}
             </p>
           )}
-          {post.youtube_url && (
+          {post.youtube_url && status === "published" && (
             <p className="mt-3 text-sm leading-6 text-ink-2">
               Once viewers start commenting, <a href={analyseLink(post.youtube_url)} target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">analyse the comments with Sentify Analysis ↗</a>:
               AI sentiment, topics, viewer requests and a plan for promoting the video.
